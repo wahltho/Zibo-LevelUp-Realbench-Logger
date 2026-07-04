@@ -12,7 +12,7 @@ of subjective descriptions alone.
 
 ## What This Package Does
 
-- Installs DataRefMonitor 0.9.2 into `Resources/plugins/DataRefMonitor`.
+- Installs DataRefMonitor 0.9.3 into `Resources/plugins/DataRefMonitor`.
 - Installs the `zibomod-realbench.cfg` profile.
 - Installs DataRefMonitor preferences that load the profile.
 - Provides participant instructions and the study method notes.
@@ -76,7 +76,7 @@ or aircraft setup should remain private.
 
 - Target simulator: X-Plane 12.
 - Target aircraft: Zibo 737-800X and LevelUp 737NG series.
-- DataRefMonitor package version: 0.9.2.
+- DataRefMonitor package version: 0.9.3.
 - The macOS plugin binary is universal `x86_64`/`arm64`.
 
 ## Credits

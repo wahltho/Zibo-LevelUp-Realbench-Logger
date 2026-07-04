@@ -85,10 +85,10 @@ classified and analyzed.
 
 ```text
 Release state: 2026-07-04 cautious LevelUp logging candidate, AP/FD/servo/throttle/pitch refresh
-DataRefMonitor: 0.9.2 package build; mac.xpl is universal x86_64/arm64
+DataRefMonitor: 0.9.3 package build; mac.xpl is universal x86_64/arm64
 Profile: zibomod-realbench.cfg
-Profile channels: 464
-Profile SHA-256: bcf62081e4d2c3165fdae0f91cc73860b903d336bdeb0c43bc152f640262d12d
+Profile channels: 488
+Profile SHA-256: 215955403b01d46c19388f1742a692b9effa65be12da42a682a0717958b9273f
 Output format: text
 Network mode: disabled / not required
 Aircraft packages: Zibo 737-800 and LevelUp 737NG; optional custom channels may be missing

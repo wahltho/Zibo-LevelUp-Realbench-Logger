@@ -57,11 +57,11 @@ Current community data-collection build:
 
 | Item | Value |
 | --- | --- |
-| Release state | `2026-07-02` cautious public beta logging candidate, upstream-safe VNAV context refresh |
+| Release state | `2026-07-04` cautious LevelUp logging candidate, AP/FD/servo/throttle/pitch/VNAV refresh |
 | Logger profile | `zibomod-realbench.cfg` |
-| Active channel count | `416` |
-| Logger profile SHA-256 | `ea06f108a33d738d6dc0c508716343e611d9e2956acbe492b20bb42f68f62e83` |
-| DataRefMonitor plugin | frozen `0.9.2` packaged binaries |
+| Active channel count | `488` |
+| Logger profile SHA-256 | `215955403b01d46c19388f1742a692b9effa65be12da42a682a0717958b9273f` |
+| DataRefMonitor plugin | frozen `0.9.3` packaged binaries |
 | Prepared output format | `text` for distributed package logs |
 | Prepared network mode | no upload; no network query service enabled or required |
 | Hard-scored aircraft cohort | Zibo 737-800 baseline |
