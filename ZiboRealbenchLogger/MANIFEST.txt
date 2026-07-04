@@ -1,0 +1,56 @@
+737NG Realbench Logger package
+Updated: 2026-07-04
+
+Source artifacts and package inputs:
+
+- /Users/wahltho/Documents/Projects/Dataref Monitor/deploy/DataRefMonitor/64/mac.xpl, win.xpl, lin.xpl
+- /Users/wahltho/Documents/Projects/Zibo Mod/Documentation/DataRefMonitor/profiles/zibomod-realbench.cfg
+- /Users/wahltho/Documents/Projects/Zibo Mod/Documentation/REALBENCH_LOGGING_PACKAGE_README.md
+- /Users/wahltho/Documents/Projects/Zibo Mod/Documentation/REALBENCH_PARTICIPANT_LOGGING_GUIDE.md
+- /Users/wahltho/Documents/Projects/Zibo Mod/Documentation/REAL_737_REALISM_STUDY_METHOD.md
+
+Note: This package contains DataRefMonitor 0.9.2 for macOS, Windows and Linux. The macOS plugin is a universal x86_64/arm64 binary.
+Note: Some custom diagnostic channels are optional and may appear as missing on external Zibo or LevelUp installs.
+
+Not packaged:
+
+- /Users/wahltho/Documents/Projects/Zibo Mod/Documentation/REAL_737_REALISM_STUDY_RESULTS.md
+- /Users/wahltho/Documents/Projects/Zibo Mod/Documentation/real_737_study/
+
+Packaged files:
+
+00ffa340318d3028290cfec1c0fbd180057c2cd7f323dd2148f523fe7b0d01a9  Output/preferences/DataRefMonitor.prf
+93e2d48067032e9275ea06148557314e970bedad7f42fcc168c1ebb79d73aa99  README.md
+4fca2b4006de04ed3d1624143ded284dcc9eb8cbcdd2cce067d3ebf11ba21552  REALBENCH_PARTICIPANT_LOGGING_GUIDE.md
+4078c95de29d5dd0cc86fb8cca25a3c6488cc898920ce2e4a717075250a472c5  REAL_737_REALISM_STUDY_METHOD.md
+fd7067e945911367242fedd55565a7103684068357d2abca08f4969cf220da6e  Resources/plugins/DataRefMonitor/64/lin.xpl
+b9849ea8037a3dfcc352932c229909e3bb72f98ec43f694d706fb5adf182dbbe  Resources/plugins/DataRefMonitor/64/mac.xpl
+8ccc57f9b02f55b95e408f1b939cbf3bbb543f136fa60d37a04f23d2c861a1e1  Resources/plugins/DataRefMonitor/64/win.xpl
+bcf62081e4d2c3165fdae0f91cc73860b903d336bdeb0c43bc152f640262d12d  Resources/plugins/DataRefMonitor/profiles/zibomod-realbench.cfg
+
+Prepared preferences:
+
+- Output/preferences/DataRefMonitor.prf
+- auto_start: 1
+- logging_only: 1
+- profile: zibomod-realbench.cfg
+- output_format: text
+- output_dir: Output/DataRefMonitor
+- network_enabled: 0
+- network_bind: 127.0.0.1
+- network_port: 49777
+- network_max_clients: 1
+- network_max_hz: 1.000
+- network_max_refs_per_request: 16
+- network_budget_refs_per_tick: 16
+- network_queue_limit: 64
+- network_max_data_bytes: 1024
+- online_scan_budget_us: 500
+- online_value_budget_us: 500
+- online_value_hz: 5.000
+
+Scope:
+
+- Zibo 737-800 remains the fully scored baseline cohort.
+- LevelUp 737NG logging is supported as separate cohorts.
+- Non-800 variants must not be forced into 737-800 hard scoring without matching reference coverage.

@@ -1,0 +1,85 @@
+# Zibo and LevelUp Realbench Logger
+
+## Purpose
+
+This repository packages a DataRefMonitor-based real benchmark logger for the
+Zibo 737-800X and the LevelUp 737NG series in X-Plane 12.
+
+The goal is objective, repeatable flight-test evidence. The logger records VNAV,
+autopilot, flight-director, pitch-servo, throttle, pitch, control, weather, and
+aircraft-state signals so that observations can be reviewed from data instead
+of subjective descriptions alone.
+
+## What This Package Does
+
+- Installs DataRefMonitor 0.9.2 into `Resources/plugins/DataRefMonitor`.
+- Installs the `zibomod-realbench.cfg` profile.
+- Installs DataRefMonitor preferences that load the profile.
+- Provides participant instructions and the study method notes.
+- Does not modify the aircraft, flight model, avionics logic, or simulator
+  settings outside the DataRefMonitor logging setup.
+
+## Package Layout
+
+- `ZiboRealbenchLogger/`: unpacked logger package.
+- `ZiboRealbenchLogger/Resources/plugins/DataRefMonitor/`: DataRefMonitor
+  plugin binaries and the Realbench profile.
+- `ZiboRealbenchLogger/Output/preferences/DataRefMonitor.prf`: preferences for
+  loading the logging profile.
+- `ZiboRealbenchLogger/README.md`: package-local installation notes.
+- `ZiboRealbenchLogger/REALBENCH_PARTICIPANT_LOGGING_GUIDE.md`: participant
+  logging guide.
+- `ZiboRealbenchLogger/REAL_737_REALISM_STUDY_METHOD.md`: study method notes.
+- `ZiboRealbenchLogger/MANIFEST.txt`: package manifest.
+- `dist/737NGRealbenchLogger.zip`: ready-to-distribute package ZIP.
+- `dist/737NGRealbenchLogger.zip.sha256`: checksum for the ZIP.
+
+## Logged Signal Areas
+
+The current profile includes core VNAV/FMS state, route/altitude/speed targets,
+autopilot and flight-director state, pitch-servo/control channels,
+autothrottle/throttle state, aircraft pitch and attitude, controls, position,
+wind, and simulator timing.
+
+Some custom diagnostic DataRefs are optional and may be missing on aircraft
+builds that do not include the local Zibo port instrumentation. DataRefMonitor
+continues logging available DataRefs; missing optional channels are expected to
+appear as missing/null values rather than blocking the session.
+
+## Installation
+
+1. Download `dist/737NGRealbenchLogger.zip` from this repository or from a
+   GitHub release.
+
+2. Unzip it into the X-Plane 12 root folder so that the package contributes:
+
+   ```text
+   Resources/plugins/DataRefMonitor/
+   Output/preferences/DataRefMonitor.prf
+   ```
+
+3. Start X-Plane 12 and load the Zibo 737-800X or a LevelUp 737NG aircraft.
+
+4. Follow the participant guide in:
+
+   ```text
+   ZiboRealbenchLogger/REALBENCH_PARTICIPANT_LOGGING_GUIDE.md
+   ```
+
+## Data Ownership And Privacy
+
+The logger records simulator DataRefs, not personal account credentials. Review
+the generated logs before sharing if a flight route, location, simulator path,
+or aircraft setup should remain private.
+
+## Compatibility Notes
+
+- Target simulator: X-Plane 12.
+- Target aircraft: Zibo 737-800X and LevelUp 737NG series.
+- DataRefMonitor package version: 0.9.2.
+- The macOS plugin binary is universal `x86_64`/`arm64`.
+
+## Credits
+
+Realbench profile and package preparation by Thomas W. (wahltho). DataRefMonitor
+is packaged here as the logging runtime used by the Realbench package.

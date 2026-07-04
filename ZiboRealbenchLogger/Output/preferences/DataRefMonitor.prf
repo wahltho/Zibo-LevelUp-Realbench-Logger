@@ -1,0 +1,25 @@
+DataRefMonitor/default_interval_sec 0.250
+DataRefMonitor/auto_start 1
+DataRefMonitor/logging_only 1
+DataRefMonitor/profile zibomod-realbench.cfg
+DataRefMonitor/profile_1
+DataRefMonitor/profile_2
+DataRefMonitor/output_dir Output/DataRefMonitor
+DataRefMonitor/output_format text
+DataRefMonitor/network_enabled 0
+DataRefMonitor/network_bind 127.0.0.1
+DataRefMonitor/network_port 49777
+DataRefMonitor/network_max_clients 1
+DataRefMonitor/network_max_hz 1.000
+DataRefMonitor/network_max_refs_per_request 16
+DataRefMonitor/network_budget_refs_per_tick 16
+DataRefMonitor/network_queue_limit 64
+DataRefMonitor/network_max_data_bytes 1024
+DataRefMonitor/online_scan_budget_us 500
+DataRefMonitor/online_value_budget_us 500
+DataRefMonitor/online_value_hz 5.000
+DataRefMonitor/monitor_visible 0
+DataRefMonitor/monitor_left 120
+DataRefMonitor/monitor_top 900
+DataRefMonitor/monitor_right 980
+DataRefMonitor/monitor_bottom 420
