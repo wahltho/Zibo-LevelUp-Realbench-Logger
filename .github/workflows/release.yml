@@ -41,6 +41,14 @@ jobs:
           unzip -l dist/737NGRealbenchLogger.zip
           cat dist/737NGRealbenchLogger.zip.sha256
 
+      - name: Build Maintenance Toolkit package
+        run: |
+          set -euo pipefail
+          python3 tools/build_toolkit_package.py
+          version="$(tr -d '\r\n' < PACKAGE_VERSION)"
+          unzip -t "dist/737NGRealbenchLogger-${version}-toolkit.zip"
+          python3 -m json.tool "dist/737NGRealbenchLogger-${version}-manifest.json" >/dev/null
+
       - name: Upload workflow artifact
         uses: actions/upload-artifact@v4
         with:
@@ -48,6 +56,8 @@ jobs:
           path: |
             dist/737NGRealbenchLogger.zip
             dist/737NGRealbenchLogger.zip.sha256
+            dist/737NGRealbenchLogger-*-toolkit.zip
+            dist/737NGRealbenchLogger-*-manifest.json
           if-no-files-found: error
 
       - name: Attach ZIP to GitHub release
@@ -63,4 +73,6 @@ jobs:
           gh release upload "$tag" \
             dist/737NGRealbenchLogger.zip \
             dist/737NGRealbenchLogger.zip.sha256 \
+            dist/737NGRealbenchLogger-*-toolkit.zip \
+            dist/737NGRealbenchLogger-*-manifest.json \
             --clobber

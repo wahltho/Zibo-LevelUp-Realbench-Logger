@@ -84,7 +84,7 @@ classified and analyzed.
 ## Package Version
 
 ```text
-Release state: 2026-08-12 public beta v0.1.2
+Release state: 2026-08-12 public beta v0.1.3
 DataRefMonitor: 0.9.3 stripped release build; mac.xpl is universal x86_64/arm64
 Profile: zibomod-realbench.cfg
 Profile channels: 484

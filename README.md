@@ -33,6 +33,10 @@ of subjective descriptions alone.
 - `ZiboRealbenchLogger/MANIFEST.txt`: package manifest.
 - `dist/737NGRealbenchLogger.zip`: ready-to-distribute package ZIP.
 - `dist/737NGRealbenchLogger.zip.sha256`: checksum for the ZIP.
+- `dist/737NGRealbenchLogger-<version>-toolkit.zip`: runtime-only package for
+  the X-Plane 737NG Maintenance Toolkit.
+- `dist/737NGRealbenchLogger-<version>-manifest.json`: machine-readable
+  package identity, target paths, file sizes and SHA-256 hashes.
 
 ## Logged Signal Areas
 
@@ -78,10 +82,22 @@ or aircraft setup should remain private.
 - Target simulator: X-Plane 12.
 - Target aircraft: Zibo 737-800X and LevelUp 737NG series.
 - DataRefMonitor package version: 0.9.3.
-- Realbench package version: 0.1.2.
+- Realbench package version: 0.1.3.
 - Public profile channels: 484.
 - Network query service: disabled in the packaged preferences.
 - The macOS plugin binary is universal `x86_64`/`arm64`.
+
+## Maintenance Toolkit Integration
+
+The release workflow publishes a separate runtime-only ZIP and schema-version
+2 manifest for the X-Plane 737NG Maintenance Toolkit. The manifest installs
+only the DataRefMonitor binaries, Realbench profile and required preferences.
+Participant documentation remains in the normal manual package.
+
+Toolkit installation, update, repair and restore operations must treat the
+package as an X-Plane-root overlay. Files are managed individually; unrelated
+DataRefMonitor profiles and generated logs under `Output/DataRefMonitor/` are
+not package-owned and must be preserved.
 
 ## Credits
 

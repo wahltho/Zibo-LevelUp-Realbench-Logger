@@ -1,5 +1,5 @@
 737NG Realbench Logger package
-Package version: v0.1.2
+Package version: v0.1.3
 Updated: 2026-08-12
 
 Source artifacts and package inputs:
@@ -23,7 +23,7 @@ Not packaged:
 Packaged files:
 
 e1ffd47728e60749ce6f1f781ef44dcae186697b5efe4848095726dbf064bc6b  Output/preferences/DataRefMonitor.prf
-ecb870385c09746ab954fe0bf4edeb086443eb8ed9e80e25a72bb16cddda08a4  README.md
+30786b4339f715cbfc8dca2917a7409426065696b4e3e1199fb8a962a47b0389  README.md
 cf353185e15e4fb4c9e5ba613870996d9f5b2523177d9bd94d777ac51dac58ce  REALBENCH_PARTICIPANT_LOGGING_GUIDE.md
 2078fc6406276bc6c993f73690074da9a4276c8fe01852386c4bb4db4849eb21  REAL_737_REALISM_STUDY_METHOD.md
 dde8f7bfe2af51aa5efbd50a35e17e52b882a043ecaefdbab05b716dabc85ff6  Resources/plugins/DataRefMonitor/64/lin.xpl
