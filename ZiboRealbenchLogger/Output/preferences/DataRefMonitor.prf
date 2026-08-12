@@ -18,6 +18,7 @@ DataRefMonitor/network_max_data_bytes 1024
 DataRefMonitor/online_scan_budget_us 500
 DataRefMonitor/online_value_budget_us 500
 DataRefMonitor/online_value_hz 5.000
+DataRefMonitor/profile_sample_budget_us 2000
 DataRefMonitor/monitor_visible 0
 DataRefMonitor/monitor_left 120
 DataRefMonitor/monitor_top 900

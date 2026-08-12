@@ -84,15 +84,26 @@ classified and analyzed.
 ## Package Version
 
 ```text
-Release state: 2026-07-04 cautious LevelUp logging candidate, AP/FD/servo/throttle/pitch refresh
-DataRefMonitor: 0.9.3 package build; mac.xpl is universal x86_64/arm64
+Release state: 2026-08-12 public beta v0.1.2
+DataRefMonitor: 0.9.3 stripped release build; mac.xpl is universal x86_64/arm64
 Profile: zibomod-realbench.cfg
-Profile channels: 488
-Profile SHA-256: 215955403b01d46c19388f1742a692b9effa65be12da42a682a0717958b9273f
+Profile channels: 484
+Profile SHA-256: 8aede3cedd36d73c55aad37dea8afe341bede383fa06e7525d8ff9fc7b13b38b
 Output format: text
 Network mode: disabled / not required
-Aircraft packages: Zibo 737-800 and LevelUp 737NG; optional custom channels may be missing
+Aircraft packages: upstream Zibo 737-800 and LevelUp 737NG
 ```
+
+The public profile is generated from the larger internal master profile. Every
+aircraft-owned DataRef in this package passed an exact-string check against the
+original Zibo and LevelUp Lua sources or `zibomod.xpl` binaries. Port-only and
+internal forensic channels are intentionally excluded from the public package.
+
+The current profile also records AP/FMA and A/T context, MCP changes, active
+route constraints, HOLD and EXEC state, flap/speedbrake configuration,
+approach selection and simulator time acceleration. These channels allow the
+offline analyzer to separate stable aircraft behavior from pilot-commanded,
+procedure-driven and recovery segments.
 
 ## Requirements
 
@@ -201,8 +212,8 @@ depends on flight time and simulator runtime. As a rough guide, expect about
 The logger records X-Plane and aircraft DataRefs, which are simulator values
 such as position, speed, altitude, autopilot modes, engine values, lateral and
 vertical path context, roll/flight-director/autopilot servo context, thrust
-state and relevant 737NG system states. Some channels are package-specific;
-missing optional channels are handled later by the analyzer.
+state and relevant 737NG system states. The distributed profile contains no
+port-only or internal forensic DataRefs.
 
 The logger does not read private files, does not modify the aircraft and does
 not transmit files over the network. The packaged preferences explicitly keep

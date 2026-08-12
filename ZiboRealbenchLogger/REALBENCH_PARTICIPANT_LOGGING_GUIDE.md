@@ -103,6 +103,7 @@ Realbench needs values such as:
 - gross weight, fuel, CG and FMC weight values where available.
 - V-speeds, VREF, approach speed and flap selections.
 - autopilot, autothrottle, VNAV/LNAV and MCP state.
+- route, SID/STAR/approach selection, active constraints, HOLD and EXEC state.
 - N1, fuel flow, throttle commands and thrust-related values.
 - flaps, slats, speedbrakes, gear, brakes and reversers.
 - touchdown and rollout state.
@@ -110,6 +111,17 @@ Realbench needs values such as:
   and aircraft description.
 
 These values have to be correlated by time. That is what the logger provides.
+
+The offline analyzer uses these values as a flight-configuration timeline. A
+phase is not judged in isolation from the way it was flown. VNAV/AP/A-T mode,
+MCP altitude and speed, route edits, constraints, HOLDs, EXEC state, flap and
+speedbrake use, approach changes, pause, time acceleration and explicit pilot
+interventions are considered before a sample can contribute to a hard score.
+Confounded and recovery segments remain visible as diagnostic evidence.
+
+Older logs may not contain every route-constraint or EXEC channel. Such logs
+are marked as partial configuration coverage; missing channels are not treated
+as proof that no edit or intervention occurred.
 
 ## Package Design
 
@@ -353,11 +365,12 @@ A good Realbench log has:
 - no plugin restart in the middle of the flight.
 - no missing Realbench profile channels.
 - enough route and setup context to understand the flight.
-- full-stop rollout on the runway when rollout distance is meant to be scored.
+- rollout through 30 kt, or through a later normal transition from autobrake to
+  manual braking.
 
-Full-stop rollout is important only for rollout-distance analysis. If the
-aircraft exits the runway before stopping, touchdown and deceleration may still
-be useful, but full-stop distance is not a valid real-performance metric.
+A normal runway exit does not invalidate landing scoring. The analyzer scores
+the automatic/reference rollout segment and treats later runway-exit, taxi and
+full-stop movement as diagnostic context only.
 
 ## Logs That Are Still Useful
 
@@ -387,8 +400,8 @@ observations:
 - large simulator pause or time jump occurred.
 - weather was changed manually during a measured phase.
 - flight ended before the relevant phase completed.
-- rollout distance is requested but the aircraft exited the runway before
-  full stop.
+- the automatic/reference rollout segment ends before sufficient deceleration
+  is observed.
 - aircraft was not a supported Zibo or LevelUp 737NG aircraft.
 
 These cases can still be useful as diagnostic evidence, but they should not be
@@ -443,7 +456,8 @@ interpreted. Common examples:
 - go-around or missed approach.
 - non-standard flap or gear timing.
 - manual thrust during a phase normally expected to use autothrottle.
-- early runway exit before full stop.
+- unusually early manual braking takeover before sufficient automatic
+  deceleration.
 - simulator pause, reload, replay or time jump.
 - incomplete log.
 - uncertain aircraft weight or configuration.
@@ -586,12 +600,11 @@ Useful rollout evidence includes:
 - braking or autobrake state.
 - deceleration through 80 kt and 30 kt.
 - runway friction state.
-- full-stop distance if the aircraft stops on the runway.
+- later full-stop distance as optional diagnostic context.
 
-Rollout distance is scoreable only when the aircraft rolls to a full stop on
-the runway. If the aircraft exits the runway before stopping, rollout distance
-must be marked not rated. The touchdown and deceleration portions may still be
-useful.
+The canonical rollout segment ends when groundspeed first falls below 30 kt or
+at an earlier normal pilot/manual braking takeover at no more than 60 kt. A
+normal runway exit after that endpoint does not affect the landing score.
 
 ## Standard Benchmark Flights
 
@@ -611,7 +624,7 @@ comparison. A standard benchmark flight should define:
 - whether VNAV/LNAV/autopilot/autothrottle should be used.
 - speedbrake policy.
 - landing flap setting.
-- whether rollout must continue to full stop on the runway.
+- whether a non-standard braking or runway-exit technique should be used.
 
 The purpose is not to force every tester into the same style of flying. The
 purpose is to create repeatable datasets where differences are easier to
@@ -784,7 +797,7 @@ Examples:
 - whether the pilot intentionally used speedbrakes.
 - whether a manual speed intervention was deliberate.
 - whether the weather was real, preset or changed manually.
-- whether the runway exit before full stop was intentional.
+- whether an unusually early manual braking takeover was intentional.
 - whether a pause or reload happened for a known reason.
 
 The log shows what happened. The notes explain why it happened.

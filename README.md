@@ -41,10 +41,11 @@ autopilot and flight-director state, pitch-servo/control channels,
 autothrottle/throttle state, aircraft pitch and attitude, controls, position,
 wind, and simulator timing.
 
-Some custom diagnostic DataRefs are optional and may be missing on aircraft
-builds that do not include the local Zibo port instrumentation. DataRefMonitor
-continues logging available DataRefs; missing optional channels are expected to
-appear as missing/null values rather than blocking the session.
+The distributed profile is generated from the larger internal master profile.
+Its 484 channels contain native simulator/DataRefMonitor values and
+aircraft-owned DataRefs whose complete names occur in the original Zibo and
+LevelUp Lua or `zibomod.xpl` inventories. Port-only and internal forensic
+channels are not distributed.
 
 ## Installation
 
@@ -77,6 +78,9 @@ or aircraft setup should remain private.
 - Target simulator: X-Plane 12.
 - Target aircraft: Zibo 737-800X and LevelUp 737NG series.
 - DataRefMonitor package version: 0.9.3.
+- Realbench package version: 0.1.2.
+- Public profile channels: 484.
+- Network query service: disabled in the packaged preferences.
 - The macOS plugin binary is universal `x86_64`/`arm64`.
 
 ## Credits

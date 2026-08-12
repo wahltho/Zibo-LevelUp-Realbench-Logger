@@ -17,6 +17,12 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Validate package inputs
+        run: |
+          set -euo pipefail
+          python3 -m unittest tools.test_prepare_public_profile
+          python3 tools/validate_package.py
+
       - name: Build logger ZIP
         run: |
           set -euo pipefail
@@ -31,6 +37,7 @@ jobs:
             REAL_737_REALISM_STUDY_METHOD.md
           cd ..
           sha256sum dist/737NGRealbenchLogger.zip > dist/737NGRealbenchLogger.zip.sha256
+          unzip -t dist/737NGRealbenchLogger.zip
           unzip -l dist/737NGRealbenchLogger.zip
           cat dist/737NGRealbenchLogger.zip.sha256
 

@@ -1,6 +1,6 @@
 # 737NG Realism Study Method
 
-Status: `2026-06-22`
+Status: `2026-08-12`
 Document state: working draft, study design and methodology.
 Scope: Zibo Mod Boeing 737-800 baseline cohort, with active cohort-separated
 multi-aircraft and multi-variant 737NG extension.
@@ -57,18 +57,19 @@ Current community data-collection build:
 
 | Item | Value |
 | --- | --- |
-| Release state | `2026-07-04` cautious LevelUp logging candidate, AP/FD/servo/throttle/pitch/VNAV refresh |
+| Release state | `2026-08-12` public beta `v0.1.2` |
 | Logger profile | `zibomod-realbench.cfg` |
-| Active channel count | `488` |
-| Logger profile SHA-256 | `215955403b01d46c19388f1742a692b9effa65be12da42a682a0717958b9273f` |
-| DataRefMonitor plugin | frozen `0.9.3` packaged binaries |
+| Public channel count | `484` |
+| Internal master channel count | `525`; port/forensics channels are not distributed |
+| Public logger profile SHA-256 | `8aede3cedd36d73c55aad37dea8afe341bede383fa06e7525d8ff9fc7b13b38b` |
+| DataRefMonitor plugin | stripped `0.9.3` packaged binaries |
 | Prepared output format | `text` for distributed package logs |
 | Prepared network mode | no upload; no network query service enabled or required |
 | Hard-scored aircraft cohort | Zibo 737-800 baseline |
 | Extension cohort | LevelUp 737NG collection/diagnostic support; variant-specific hard scoring is not complete unless the reference coverage matrix says so |
 | Analyzer source | `tools/real_737_benchmark.py` |
-| Analyzer SHA-256 | `c1be224d1496fc41a3966f5e1ad272dfaad09aab83febf3dd52c3a84f0759995` |
-| Current local navdata check | AIRAC `2606`, valid `11/JUN/2026 - 09/JUL/2026` |
+| Analyzer SHA-256 | `8592e8e6a69d839443159524e5f13a12e8d737681a7a06f60b0aee3b242d5243` |
+| Current local navdata check | AIRAC `2607`, valid `09/JUL/2026 - 06/AUG/2026` |
 
 The logger package ships method and logging instructions only. Result snapshots
 are maintained separately and should be published only as explicitly frozen
@@ -104,13 +105,11 @@ should only be published after enough accepted observations exist and after
 confounders such as wind, ATC/vectoring, pilot technique, speedbrake use and
 taxiway exit before stop have been classified.
 
-Internal author-flown observations have a known fuel-loading limitation: the
-aircraft is normally refueled to full automatically after flight-plan load.
-This is not realistic airline dispatch practice. The resulting observations
-remain useful for aircraft-response checks at the logged gross weight, because
-weight, CG and fuel state are measured and phase references are conditioned on
-logged context where possible. They should not be interpreted as representative
-fuel-planning, payload-range, dispatch, or airline-operating-weight samples.
+Fuel added on the ground after flight-plan load and before the first takeoff is
+normal flight preparation, not an anomaly. Fuel-burn context therefore starts
+at the maximum stable pre-takeoff fuel value rather than at the first logger
+sample. Only an unexplained fuel increase after dispatch/takeoff is treated as
+a potential confounder.
 
 The study is not a certification exercise. Public sources do not provide a
 complete Boeing aerodynamic model, certified airline AFM performance tables,
@@ -325,8 +324,9 @@ profile. The preferred approach is:
 1. Keep the shared sim/X-Plane datarefs unchanged.
 2. Keep package-specific Zibo/LevelUp datarefs only when they are upstream-safe
    and bind in the target aircraft.
-3. Treat missing optional package-specific fields as analyzer capability loss,
-   not as a flight failure.
+3. Generate the distributed profile from the master by retaining native
+   DataRefs and aircraft-owned DataRefs whose complete strings occur in every
+   supported upstream Lua/XPL inventory; keep port-only fields internal.
 4. Keep profile compatibility documented per package and variant in package
    metadata and import records.
 
@@ -348,7 +348,7 @@ profile. The preferred approach is:
 | Diagnostic observation | Useful behavior evidence, but not clean enough for scoring. |
 | Rated metric | A measured value with a matching numerical reference and tolerance. |
 | Unrated metric | A measured value shown for context but not scored numerically. |
-| Confounder | A condition that can invalidate or soften a score, e.g. speedbrake use, runway exit before stop or missing takeoff segment. |
+| Confounder | A condition that can invalidate or soften a score, e.g. speedbrake use, an incomplete touchdown-to-30-kt segment or a missing takeoff segment. |
 | Procedure-aware metric | A metric normalized against the actual logged DEP/SID/STAR/APP procedure geometry and constraints. |
 | Navdata binding | The association between one logged flight and the navdata cycle, airports, runways and procedures used to define the expected path. |
 
@@ -628,7 +628,8 @@ Primary external logger:
 
 ```text
 DataRefMonitor profile: zibomod-realbench.cfg
-Current active channel count: 415
+Current public channel count: 484
+Internal master channel count: 525
 Sampling mode: onChange, nominal analysis interval around 0.25 s
 Output format for distributed logging: text
 ```
@@ -646,7 +647,9 @@ The profile records:
   profiles.
 - weight, fuel, CG and MAC where available.
 - V-speeds, VREF and FMC flap selections.
-- VNAV/FMC target-speed producers, VNAV path error and AP/MCP modes.
+- VNAV/FMC target-speed producers, VNAV path error and AP/MCP/A-T modes.
+- active route, selected SID/STAR/approach/runway, active speed and altitude
+  constraint arrays, HOLD state and EXEC-pending state.
 - lateral path context, including LNAV status, active-route distance, FMS
   cross-track and FMS target-track state.
 - engine N1, fuel flow, thrust, throttle and retard-state surfaces.
@@ -689,6 +692,29 @@ python3 tools/real_737_benchmark.py <DataRefMonitor log>
 The analyzer uses the latest DataRefMonitor session by default. This avoids
 mixing multiple simulator starts or monitor sessions into one result.
 
+Before phase scoring, the analyzer builds one ordered flight-configuration
+timeline. It records AP/FMA and A/T mode transitions, MCP altitude and speed
+changes, SPD/ALT intervention, route/procedure/constraint changes, HOLD and
+EXEC state, flap/gear/speedbrake changes, approach selection, pause, replay and
+time acceleration. Each event retains timestamp, sequence, altitude and a
+bounded attribution class. Explicit MCP/configuration inputs are marked
+`pilot_associated`; an FMA transition by itself remains
+`automation_or_commanded` because the log does not prove who initiated it.
+
+The timeline produces separate eligibility views for general phase evidence,
+VNAV path tracking, VNAV speed tracking and approach evidence. Invalid
+simulation-time samples and their recovery window are excluded from hard
+scoring. MCP, EXEC, route, vertical-mode and approach changes create bounded
+context/recovery windows. Existing HOLD, speedbrake and material-route-change
+handling remains visible as separate diagnostic evidence. AP path metrics and
+A/T speed metrics are hard-score eligible only when both observed state
+coverage and the engaged/available ratio reach 80 percent. Missing, `null` or
+sparsely logged state never counts as proof of active automation.
+
+Coverage is reported per context group. A legacy log without EXEC or active
+constraint arrays is marked `partial`; the analyzer uses the context that is
+present and does not infer that an unlogged intervention did not occur.
+
 The analyzer separates hard benchmark eligibility from diagnostic scoring.
 Clean, high-altitude, gear-up/flaps-up VNAV or clean-idle windows are eligible
 for hard scoring when the sample count and configuration gates are satisfied.
@@ -699,6 +725,15 @@ for measurable recovery behavior, so the study can distinguish "not a hard
 benchmark" from "not analyzed". Short but usable clean-idle windows with 15 to
 29 valid samples are likewise kept as low-confidence diagnostic evidence rather
 than being silently dropped.
+
+For terminal VNAV speed capture, the analyzer separates the first 15 seconds
+after actual speedbrake deployment from stable capture scoring. This finite
+post-speedbrake interval remains visible as diagnostic recovery evidence but
+cannot by itself hard-fail the descent. Samples after the interval return to
+the hard-scored capture group, so a continuing speed error remains a genuine
+failure. A `drag_required` advisory without actual speedbrake deployment does
+not start or extend the recovery interval because it indicates an unresolved
+energy condition rather than recovery action.
 
 ## Procedure-Aware Benchmarking Layer
 
@@ -843,7 +878,7 @@ Working targets:
 | Stabilized approach flaps 30 | `10` approaches | `25+` approaches |
 | Stabilized approach flaps 40 | `5` approaches | `15+` approaches |
 | Touchdown | `10` touchdown events | `25+` touchdown events |
-| Full-stop rollout | `10` full-stop rollouts | `25+` full-stop rollouts |
+| Automated rollout reference segment | `10` rollouts | `25+` rollouts |
 
 These numbers are engineering targets, not statistical guarantees. Their main
 purpose is to prevent premature conclusions from a small number of flights.
@@ -862,6 +897,14 @@ Each flight or phase segment is classified before scoring.
 The study should retain excluded and diagnostic flights in the dataset. They
 are not part of the scoring denominator, but they are important for auditability
 and for understanding why a flight was not scored.
+
+Analyzer phase status and study classification are separate. When a phase has
+hard average or event metrics, only those metrics determine `PASS`, `SUSPECT`
+or `FAIL`. Isolated maximum excursions, low-confidence subsets and the defined
+post-speedbrake recovery windows remain explicit diagnostic cautions; they can
+justify `accepted_with_caution`, but cannot by themselves downgrade the
+analyzer phase status. A sustained hard exceedance still fails the phase, and
+a hard average near its tolerance can still produce `SUSPECT`.
 
 ## Phase KPI Model
 
@@ -1060,14 +1103,22 @@ Core metrics:
 - ground contact continuity.
 - deceleration through 80 kt and 30 kt.
 - brake / autobrake / reverse state.
-- rollout distance, only when the aircraft rolls to stop on runway.
+- touchdown-to-reference-endpoint distance, normalized from actual touchdown
+  groundspeed to the ODM `VREF-5` touchdown-speed basis. The endpoint is first
+  below 30 kt or an earlier pilot/manual braking takeover at no more than
+  60 kt.
+- full-stop distance as optional diagnostic context only.
 
 Important exclusion:
 
-- If the pilot exits the runway before full stop, rollout distance is not a
-  valid real-performance metric. In that case touchdown and deceleration
-  segments can still be studied, but final stop distance must be marked
-  `not rated`.
+- Normal autobrake disengagement for pilot/manual braking, runway exit or
+  continued taxi does not invalidate the landing score. The canonical endpoint
+  is first below 30 kt or pilot takeover at no more than 60 kt; later movement
+  is never part of the hard score.
+- The reference segment is hard-score eligible only when autobrake selection
+  and activation plus timely two-engine reverse match the selected ODM
+  reference configuration and automatic deceleration continues to the valid
+  endpoint.
 - Lateral landing metrics are initially diagnostic. A landing can pass vertical
   touchdown and rollout checks while still showing poor centerline tracking.
   Hard scoring should wait until enough autoland and manual-landing samples are
@@ -1101,7 +1152,8 @@ Confounders that can invalidate or soften a score:
 - SPD INTV, ALT INTV, ATC-driven descent clearance or manual MCP-speed
   intervention.
 - ATC vectoring or late descent clearance.
-- runway exit before full stop.
+- incomplete automated reference segment, including autobrake termination
+  above 60 kt.
 - strong wind/tailwind/crosswind.
 - non-standard flap/gear timing.
 - simulator pause, reload or time jump.
@@ -1310,8 +1362,9 @@ table:
 - How many approaches were flaps 30 with mild headwind?
 - Did a later Zibo build shift cruise fuel flow?
 - Are poor descent scores clustered in tailwind scenarios?
-- Are landing rollout scores invalid because of early runway exit or because
-  the aircraft actually decelerates poorly?
+- Are landing rollout scores invalid because the touchdown-to-30-kt segment or
+  reference configuration is incomplete, or does the aircraft actually
+  decelerate poorly?
 - Are autoland or manually flown landings laterally stable on the selected
   runway centerline, or do lateral deviations cluster by aircraft package,
   runway, wind or approach guidance mode?
@@ -1350,7 +1403,7 @@ Required setup:
 | Autobrake | documented |
 | Reverse | documented |
 | Speedbrake | no manual use unless deliberately testing it |
-| Landing | roll to full stop on runway for distance scoring |
+| Landing | preserve automatic deceleration to 60 kt or below; later manual braking and runway exit are allowed |
 
 ### Scenario S2: Clean Idle Descent Test
 
@@ -1398,7 +1451,7 @@ Required setup:
 | Wind | calm preferred, otherwise logged |
 | Manual deviations | documented |
 
-### Scenario S4: Full-Stop Landing Rollout Test
+### Scenario S4: Automated Landing Rollout Reference-Segment Test
 
 Purpose:
 
@@ -1414,7 +1467,7 @@ Required setup:
 | Autobrake | fixed setting, e.g. 2 or 3 |
 | Reverse | fixed procedure, e.g. normal reverse |
 | Speedbrake | armed and automatic |
-| Exit | no taxiway exit before complete stop |
+| Exit | pilot braking/takeover at 60 kt or below is allowed; exit or continued taxi afterward is allowed |
 | Wind | calm preferred, otherwise logged |
 
 ## Required Metadata Per Future Flight
@@ -1505,9 +1558,9 @@ Before analysis, record:
 4. Separate phase-level scoring from flight-level scoring.
 5. Continue hardening navdata freshness checks and procedure binding before
    rating DEP/SID, STAR or APP metrics.
-6. Mark invalid/confounded metrics automatically, especially rollout distance
-   after taxiway exit and descent segments with strong tailwind or manual
-   speedbrake.
+6. Mark invalid/confounded metrics automatically, especially incomplete
+   automated landing-reference segments, reference configuration mismatches and
+   descent segments with strong tailwind or manual speedbrake.
 7. Add procedure-aware charts for lateral deviation, vertical path error,
    constraint capture and final path-angle-normalized V/S.
 8. Add a stable "overall realism band" calculation that excludes unrated or
