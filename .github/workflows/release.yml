@@ -17,6 +17,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Resolve package version
+        id: package
+        run: |
+          set -euo pipefail
+          version="$(tr -d '\r\n' < PACKAGE_VERSION)"
+          test -n "$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Validate package inputs
         run: |
           set -euo pipefail
@@ -56,8 +64,8 @@ jobs:
           path: |
             dist/737NGRealbenchLogger.zip
             dist/737NGRealbenchLogger.zip.sha256
-            dist/737NGRealbenchLogger-*-toolkit.zip
-            dist/737NGRealbenchLogger-*-manifest.json
+            dist/737NGRealbenchLogger-${{ steps.package.outputs.version }}-toolkit.zip
+            dist/737NGRealbenchLogger-${{ steps.package.outputs.version }}-manifest.json
           if-no-files-found: error
 
       - name: Attach ZIP to GitHub release
@@ -67,12 +75,13 @@ jobs:
         run: |
           set -euo pipefail
           tag="${GITHUB_REF_NAME}"
+          version="${{ steps.package.outputs.version }}"
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --title "$tag" --notes "Zibo and LevelUp Realbench Logger $tag"
           fi
           gh release upload "$tag" \
             dist/737NGRealbenchLogger.zip \
             dist/737NGRealbenchLogger.zip.sha256 \
-            dist/737NGRealbenchLogger-*-toolkit.zip \
-            dist/737NGRealbenchLogger-*-manifest.json \
+            "dist/737NGRealbenchLogger-${version}-toolkit.zip" \
+            "dist/737NGRealbenchLogger-${version}-manifest.json" \
             --clobber
