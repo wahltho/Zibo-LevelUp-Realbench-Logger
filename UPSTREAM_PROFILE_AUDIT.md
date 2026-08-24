@@ -1,7 +1,7 @@
 # Public Realbench Profile Audit
 
-Master channels: 525
-Public channels: 484
+Master channels: 556
+Public channels: 515
 Excluded channels: 41
 
 Aircraft-owned channels are retained only when their complete DataRef

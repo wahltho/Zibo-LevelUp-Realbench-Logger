@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 2,
+  "packageId": "wahltho.737ng-realbench-logger",
+  "packageVersion": "0.1.4",
+  "releaseTag": "v0.1.4",
+  "channel": "stable",
+  "repository": "https://github.com/wahltho/Zibo-LevelUp-Realbench-Logger",
+  "installScope": "xPlaneInstallation",
+  "layout": "xPlaneOverlay",
+  "targetPath": "",
+  "supportedProducts": [
+    "zibo-737ng",
+    "levelup-737ng"
+  ],
+  "restartRequired": true,
+  "archive": {
+    "fileName": "737NGRealbenchLogger-0.1.4-toolkit.zip",
+    "rootPath": "",
+    "size": 1204594,
+    "sha256": "b5c98c4e0d3ab93fb51402a8a963d5aa75e58e9100055b3effd8585d1d3cdea3"
+  },
+  "protectedPaths": [
+    "Output/DataRefMonitor/**"
+  ],
+  "files": [
+    {
+      "path": "Output/preferences/DataRefMonitor.prf",
+      "size": 958,
+      "sha256": "e1ffd47728e60749ce6f1f781ef44dcae186697b5efe4848095726dbf064bc6b"
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/64/lin.xpl",
+      "size": 551112,
+      "sha256": "dde8f7bfe2af51aa5efbd50a35e17e52b882a043ecaefdbab05b716dabc85ff6"
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/64/mac.xpl",
+      "size": 766456,
+      "sha256": "797733cf354f9f7d89d539e404c9f034dd3dc246520dd2efca59eee4e42a8817"
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/64/win.xpl",
+      "size": 1584032,
+      "sha256": "ff637b76c71c081b2c5b1f93c930fbaf7e3452c352b681d181b2cba26fc0a838"
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/profiles/zibomod-realbench.cfg",
+      "size": 34378,
+      "sha256": "c9d2bc100e0af46ac2ff2844b006ece39a43d971b90591085873a573081f1a8a"
+    }
+  ]
+}

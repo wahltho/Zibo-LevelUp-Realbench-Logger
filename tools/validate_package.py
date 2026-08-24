@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "ZiboRealbenchLogger"
-EXPECTED_PUBLIC_CHANNELS = 484
+EXPECTED_PUBLIC_CHANNELS = 515
 
 
 def sha256(path: Path) -> str:

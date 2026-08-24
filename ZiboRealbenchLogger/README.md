@@ -84,11 +84,11 @@ classified and analyzed.
 ## Package Version
 
 ```text
-Release state: 2026-08-12 public beta v0.1.3
+Release state: 2026-08-24 public beta v0.1.4
 DataRefMonitor: 0.9.3 stripped release build; mac.xpl is universal x86_64/arm64
 Profile: zibomod-realbench.cfg
-Profile channels: 484
-Profile SHA-256: 8aede3cedd36d73c55aad37dea8afe341bede383fa06e7525d8ff9fc7b13b38b
+Profile channels: 515
+Profile SHA-256: c9d2bc100e0af46ac2ff2844b006ece39a43d971b90591085873a573081f1a8a
 Output format: text
 Network mode: disabled / not required
 Aircraft packages: upstream Zibo 737-800 and LevelUp 737NG
@@ -101,9 +101,10 @@ internal forensic channels are intentionally excluded from the public package.
 
 The current profile also records AP/FMA and A/T context, MCP changes, active
 route constraints, HOLD and EXEC state, flap/speedbrake configuration,
-approach selection and simulator time acceleration. These channels allow the
-offline analyzer to separate stable aircraft behavior from pilot-commanded,
-procedure-driven and recovery segments.
+approach selection, simulator time acceleration, and raw payload-station,
+EFB/FMC CG, gross-weight and takeoff-trim ownership values. These channels
+allow the offline analyzer to separate stable aircraft behavior from
+pilot-commanded, procedure-driven and recovery segments.
 
 ## Requirements
 

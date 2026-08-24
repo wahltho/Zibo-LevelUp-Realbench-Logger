@@ -1,6 +1,6 @@
 # 737NG Realism Study Method
 
-Status: `2026-08-12`
+Status: `2026-08-24`
 Document state: working draft, study design and methodology.
 Scope: Zibo Mod Boeing 737-800 baseline cohort, with active cohort-separated
 multi-aircraft and multi-variant 737NG extension.
@@ -57,11 +57,11 @@ Current community data-collection build:
 
 | Item | Value |
 | --- | --- |
-| Release state | `2026-08-12` public beta `v0.1.2` |
+| Release state | `2026-08-24` public beta `v0.1.4` |
 | Logger profile | `zibomod-realbench.cfg` |
-| Public channel count | `484` |
-| Internal master channel count | `525`; port/forensics channels are not distributed |
-| Public logger profile SHA-256 | `8aede3cedd36d73c55aad37dea8afe341bede383fa06e7525d8ff9fc7b13b38b` |
+| Public channel count | `515` |
+| Internal master channel count | `556`; port/forensics channels are not distributed |
+| Public logger profile SHA-256 | `c9d2bc100e0af46ac2ff2844b006ece39a43d971b90591085873a573081f1a8a` |
 | DataRefMonitor plugin | stripped `0.9.3` packaged binaries |
 | Prepared output format | `text` for distributed package logs |
 | Prepared network mode | no upload; no network query service enabled or required |
@@ -628,8 +628,8 @@ Primary external logger:
 
 ```text
 DataRefMonitor profile: zibomod-realbench.cfg
-Current public channel count: 484
-Internal master channel count: 525
+Current public channel count: 515
+Internal master channel count: 556
 Sampling mode: onChange, nominal analysis interval around 0.25 s
 Output format for distributed logging: text
 ```
