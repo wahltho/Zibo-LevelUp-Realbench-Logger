@@ -84,17 +84,17 @@ classified and analyzed.
 ## Package Version
 
 ```text
-Release state: 2026-08-24 public beta v0.1.4
+Package state: 2026-10-04 public beta v0.1.5
 DataRefMonitor: 0.9.3 stripped release build; mac.xpl is universal x86_64/arm64
 Profile: zibomod-realbench.cfg
-Profile channels: 515
-Profile SHA-256: c9d2bc100e0af46ac2ff2844b006ece39a43d971b90591085873a573081f1a8a
+Profile channels: 385
+Profile SHA-256: 6eeb7b5b8b7300583271b67d45b0f70b70bbf8ecc173224519ec3226f4d95c4e
 Output format: text
 Network mode: disabled / not required
 Aircraft packages: upstream Zibo 737-800 and LevelUp 737NG
 ```
 
-The public profile is generated from the larger internal master profile. Every
+The public profile is selected from the larger internal master profile. Every
 aircraft-owned DataRef in this package passed an exact-string check against the
 original Zibo and LevelUp Lua sources or `zibomod.xpl` binaries. Port-only and
 internal forensic channels are intentionally excluded from the public package.
@@ -106,6 +106,12 @@ EFB/FMC CG, gross-weight and takeoff-trim ownership values. These channels
 allow the offline analyzer to separate stable aircraft behavior from
 pilot-commanded, procedure-driven and recovery segments.
 
+Version 0.1.5 adds both-seat BARO/STD/QNH, airdata and physical brake/contact
+context while retaining every existing public analyzer dependency. Short
+button presses can still fall between samples, and route constraint arrays
+cover the first 64 legs. Missing pulses do not prove that no manual input or
+route edit occurred; include those actions in the flight notes.
+
 ## Requirements
 
 - X-Plane 12 is installed.
@@ -113,6 +119,11 @@ pilot-commanded, procedure-driven and recovery segments.
 - X-Plane is closed before installing this package.
 
 ## Installation
+
+If DataRefMonitor is already installed, save a copy of its plugin folder and
+`Output/preferences/DataRefMonitor.prf` before installing. This package replaces
+the prepared profile and global logging preferences. Keep unrelated profiles
+and existing logs when merging folders.
 
 1. Open the extracted logger folder.
 2. Copy the contents of this folder directly into your X-Plane 12 main folder.
@@ -204,9 +215,9 @@ against a generic 3 deg final path.
 
 ## Log Size
 
-This package writes text logs, which are smaller than JSON logs. The exact size
-depends on flight time and simulator runtime. As a rough guide, expect about
-100-130 MB per flight hour.
+This package writes text logs. Size depends on flight duration, simulator
+runtime and recorded values. The 385-channel profile has fewer channels than
+version 0.1.4, but its file size per flight hour has not yet been measured.
 
 ## What Is Recorded
 
@@ -240,6 +251,10 @@ If no file appears:
 4. Load the Zibo or LevelUp 737NG aircraft again.
 
 ## Removing The Package
+
+If DataRefMonitor was installed before this package, restore the plugin folder
+and preferences saved before installation instead of deleting the whole
+plugin. Preserve unrelated profiles and any recorded logs you still need.
 
 To remove the package, delete these folders or files:
 

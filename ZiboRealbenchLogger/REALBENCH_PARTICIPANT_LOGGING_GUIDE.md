@@ -123,6 +123,12 @@ Older logs may not contain every route-constraint or EXEC channel. Such logs
 are marked as partial configuration coverage; missing channels are not treated
 as proof that no edit or intervention occurred.
 
+The current public profile also records both-seat BARO settings, STD state and
+aircraft QNH. The logger samples state rather than every command: short button
+presses can be missed, and route constraint arrays cover the first 64 legs.
+Please include manual FMC/EXEC edits, MCP interventions, BARO changes and
+PAUSE AT T/D use in your flight notes, even when the log looks continuous.
+
 ## Package Design
 
 The package is designed for external testers:

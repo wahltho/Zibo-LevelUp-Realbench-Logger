@@ -1,0 +1,46 @@
+{
+  "scope": "Approved public 385-row adoption and local package preparation. No commit, push, tag, publication, installed-profile deploy, runtime command, restart, plugin rebuild or dry tests.",
+  "version": "0.1.5",
+  "public_profile_channels": 385,
+  "profile_sha256": "6eeb7b5b8b7300583271b67d45b0f70b70bbf8ecc173224519ec3226f4d95c4e",
+  "approved_rows_match": true,
+  "preserved_analyzer_aliases": 158,
+  "added_context_aliases": 24,
+  "route_bounds": [
+    0,
+    64
+  ],
+  "gear_contact_bounds": [
+    0,
+    10
+  ],
+  "archives": [
+    {
+      "path": "dist/737NGRealbenchLogger.zip",
+      "bytes": 1240068,
+      "sha256": "e61a95666508393e7cef22e9056efd0c8c1898ffa3b5f4e0a4af13f5762d8019",
+      "files": 9,
+      "crc_ok": true,
+      "payload_matches": true
+    },
+    {
+      "path": "dist/737NGRealbenchLogger-0.1.5-toolkit.zip",
+      "bytes": 1203663,
+      "sha256": "1c14984a61489dca222d8ab988cc9d94c3323841942084005925396e598428fd",
+      "files": 5,
+      "crc_ok": true,
+      "payload_matches": true
+    }
+  ],
+  "toolkit_manifest_matches": true,
+  "unmodified_paths": [
+    "ZiboRealbenchLogger/Output/preferences/DataRefMonitor.prf",
+    "ZiboRealbenchLogger/Resources/plugins/DataRefMonitor/64/mac.xpl",
+    "ZiboRealbenchLogger/Resources/plugins/DataRefMonitor/64/win.xpl",
+    "ZiboRealbenchLogger/Resources/plugins/DataRefMonitor/64/lin.xpl",
+    "dist/737NGRealbenchLogger-0.1.4-toolkit.zip",
+    "dist/737NGRealbenchLogger-0.1.4-manifest.json"
+  ],
+  "internal_and_local_profile_sha256": "7200a063fdd55cec3930c3a5dd0fbd9eae77ba0e9efd943493b7012d430139b8",
+  "validation": "tools/validate_package.py passed; archive CRC/member/payload/hash/size checks passed."
+}

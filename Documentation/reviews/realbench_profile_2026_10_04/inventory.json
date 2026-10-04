@@ -1,0 +1,741 @@
+{
+  "scope": "Static source/package review and isolated review draft. No product edits/tests/build/deploy/release/runtime commands.",
+  "public_head": "b42cc2b2bbfd1cd0baccce2154652b5db17befbe",
+  "main_head": "a9b35fd67d354a9095857dd8b4d04d6aa7c3f1e2",
+  "hashes": {
+    "/Users/wahltho/Documents/Projects/Zibo-LevelUp-Realbench-Logger/ZiboRealbenchLogger/Resources/plugins/DataRefMonitor/profiles/zibomod-realbench.cfg": "c9d2bc100e0af46ac2ff2844b006ece39a43d971b90591085873a573081f1a8a",
+    "/Users/wahltho/Documents/Projects/Zibo Mod/Documentation/DataRefMonitor/profiles/zibomod-realbench.cfg": "7200a063fdd55cec3930c3a5dd0fbd9eae77ba0e9efd943493b7012d430139b8",
+    "/Users/wahltho/Documents/Projects/Zibo Mod/Documentation/investigations/realbench_profile_review_2026_10_04/revised-channel-decisions.csv": "7bb4a6bea105b1cf9412834f1f65128fde20afb20911a987d75c5d72a49e73db",
+    "/Users/wahltho/Documents/Projects/Zibo Mod/tools/real_737_benchmark.py": "f1b3ae5a3900528324085aab3faf5a0d13c31cbc0c469dae55b4e5975b49a25c",
+    "/Users/wahltho/X-Plane 12/Resources/plugins/DataRefs.txt": "290137fd1f25cf58a303d6d51e65bf22223a8bb92bb61e79290eb90c5543ad1a"
+  },
+  "public_channels": 515,
+  "internal_channels": 447,
+  "retained_channels": 361,
+  "removal_candidates": 154,
+  "additions": 24,
+  "proposed_channels": 385,
+  "channel_reduction_percent": 25.24271844660194,
+  "analyzer_dependencies": 165,
+  "available_analyzer_dependencies": 158,
+  "retained_analyzer_dependencies": 158,
+  "missing_dependencies": [
+    "drag_req_speedbrake_assist",
+    "drag_req_speedbrake_assist_active",
+    "real_cg_mac",
+    "route_surface_last_mutation_seq",
+    "selected_app",
+    "selected_sid",
+    "selected_star"
+  ],
+  "protected_recent_use_or_capture": 67,
+  "omitted_groups": {
+    "metadata": 2,
+    "navigation": 33,
+    "flightmodel": 30,
+    "environment": 5,
+    "wb": 19,
+    "display": 15,
+    "schedule": 2,
+    "vnav": 8,
+    "lnav": 16,
+    "apfd": 14,
+    "thrust": 10
+  },
+  "addition_rows": [
+    {
+      "line": 12,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/flightmodel2/gear/tire_rotation_angle_deg",
+      "type": "float_array",
+      "format": "%.6f",
+      "label": "tire_rotation_angle_deg",
+      "start": 0,
+      "count": 3,
+      "row": "sim/flightmodel2/gear/tire_rotation_angle_deg|float_array|%.6f|tire_rotation_angle_deg|0|3"
+    },
+    {
+      "line": 13,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/flightmodel2/gear/tire_rotation_speed_rad_sec",
+      "type": "float_array",
+      "format": "%.6f",
+      "label": "tire_rotation_speed_rad_sec",
+      "start": 0,
+      "count": 3,
+      "row": "sim/flightmodel2/gear/tire_rotation_speed_rad_sec|float_array|%.6f|tire_rotation_speed_rad_sec|0|3"
+    },
+    {
+      "line": 14,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/aircraft/parts/acf_gear_leglen",
+      "type": "float_array",
+      "format": "%.6f",
+      "label": "acf_gear_leglen_m",
+      "start": 0,
+      "count": 3,
+      "row": "sim/aircraft/parts/acf_gear_leglen|float_array|%.6f|acf_gear_leglen_m|0|3"
+    },
+    {
+      "line": 15,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/time/is_in_replay",
+      "type": "int",
+      "format": "%d",
+      "label": "nosewheel_replay_active",
+      "start": 0,
+      "count": 1,
+      "row": "sim/time/is_in_replay|int|%d|nosewheel_replay_active"
+    },
+    {
+      "line": 18,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/cockpit2/controls/nosewheel_steer_on",
+      "type": "int",
+      "format": "%d",
+      "label": "nosewheel_steer_on",
+      "start": 0,
+      "count": 1,
+      "row": "sim/cockpit2/controls/nosewheel_steer_on|int|%d|nosewheel_steer_on"
+    },
+    {
+      "line": 19,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/operation/override/override_gearbrake",
+      "type": "int",
+      "format": "%d",
+      "label": "override_gearbrake",
+      "start": 0,
+      "count": 1,
+      "row": "sim/operation/override/override_gearbrake|int|%d|override_gearbrake"
+    },
+    {
+      "line": 20,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/operation/override/override_gear_forces",
+      "type": "int",
+      "format": "%d",
+      "label": "override_gear_forces",
+      "start": 0,
+      "count": 1,
+      "row": "sim/operation/override/override_gear_forces|int|%d|override_gear_forces"
+    },
+    {
+      "line": 21,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/operation/override/override_wheel_steer",
+      "type": "int",
+      "format": "%d",
+      "label": "override_wheel_steer",
+      "start": 0,
+      "count": 1,
+      "row": "sim/operation/override/override_wheel_steer|int|%d|override_wheel_steer"
+    },
+    {
+      "line": 22,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/operation/override/override_timestep",
+      "type": "int",
+      "format": "%d",
+      "label": "override_timestep",
+      "start": 0,
+      "count": 1,
+      "row": "sim/operation/override/override_timestep|int|%d|override_timestep"
+    },
+    {
+      "line": 39,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/flightmodel/controls/parkbrake",
+      "type": "float",
+      "format": "%.4f",
+      "label": "parkbrake",
+      "start": 0,
+      "count": 1,
+      "row": "sim/flightmodel/controls/parkbrake|float|%.4f|parkbrake"
+    },
+    {
+      "line": 40,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/cockpit2/controls/wheel_brake_ratio",
+      "type": "float",
+      "format": "%.4f",
+      "label": "wheel_brake_ratio",
+      "start": 0,
+      "count": 1,
+      "row": "sim/cockpit2/controls/wheel_brake_ratio|float|%.4f|wheel_brake_ratio"
+    },
+    {
+      "line": 41,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/cockpit2/controls/wheel_brake_ratio_applied",
+      "type": "float",
+      "format": "%.4f",
+      "label": "wheel_brake_ratio_applied",
+      "start": 0,
+      "count": 1,
+      "row": "sim/cockpit2/controls/wheel_brake_ratio_applied|float|%.4f|wheel_brake_ratio_applied"
+    },
+    {
+      "line": 42,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/cockpit2/controls/park_brake_valve",
+      "type": "int",
+      "format": "%d",
+      "label": "park_brake_valve",
+      "start": 0,
+      "count": 1,
+      "row": "sim/cockpit2/controls/park_brake_valve|int|%d|park_brake_valve"
+    },
+    {
+      "line": 122,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/flightmodel/misc/machno",
+      "type": "float",
+      "format": "%.6f",
+      "label": "sim_mach_no",
+      "start": 0,
+      "count": 1,
+      "row": "sim/flightmodel/misc/machno|float|%.6f|sim_mach_no"
+    },
+    {
+      "line": 123,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "laminar/B738/autopilot/airspeed_mach",
+      "type": "float",
+      "format": "%.6f",
+      "label": "ap_airspeed_mach",
+      "start": 0,
+      "count": 1,
+      "row": "laminar/B738/autopilot/airspeed_mach|float|%.6f|ap_airspeed_mach"
+    },
+    {
+      "line": 124,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/cockpit2/gauges/indicators/mach_copilot",
+      "type": "float",
+      "format": "%.6f",
+      "label": "mach_copilot",
+      "start": 0,
+      "count": 1,
+      "row": "sim/cockpit2/gauges/indicators/mach_copilot|float|%.6f|mach_copilot"
+    },
+    {
+      "line": 125,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/cockpit2/gauges/indicators/airspeed_kts_copilot",
+      "type": "float",
+      "format": "%.3f",
+      "label": "ias_kts_fo",
+      "start": 0,
+      "count": 1,
+      "row": "sim/cockpit2/gauges/indicators/airspeed_kts_copilot|float|%.3f|ias_kts_fo"
+    },
+    {
+      "line": 148,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+      "type": "float",
+      "format": "%.4f",
+      "label": "baro_inhg_pilot",
+      "start": 0,
+      "count": 1,
+      "row": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot|float|%.4f|baro_inhg_pilot"
+    },
+    {
+      "line": 149,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot",
+      "type": "float",
+      "format": "%.4f",
+      "label": "baro_inhg_copilot",
+      "start": 0,
+      "count": 1,
+      "row": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_copilot|float|%.4f|baro_inhg_copilot"
+    },
+    {
+      "line": 150,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "laminar/B738/EFIS/baro_sel_in_hg_pilot",
+      "type": "float",
+      "format": "%.4f",
+      "label": "baro_sel_inhg_pilot",
+      "start": 0,
+      "count": 1,
+      "row": "laminar/B738/EFIS/baro_sel_in_hg_pilot|float|%.4f|baro_sel_inhg_pilot"
+    },
+    {
+      "line": 151,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "laminar/B738/EFIS/baro_sel_in_hg_copilot",
+      "type": "float",
+      "format": "%.4f",
+      "label": "baro_sel_inhg_copilot",
+      "start": 0,
+      "count": 1,
+      "row": "laminar/B738/EFIS/baro_sel_in_hg_copilot|float|%.4f|baro_sel_inhg_copilot"
+    },
+    {
+      "line": 152,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "laminar/B738/EFIS/baro_set_std_pilot",
+      "type": "float",
+      "format": "%.0f",
+      "label": "baro_std_pilot",
+      "start": 0,
+      "count": 1,
+      "row": "laminar/B738/EFIS/baro_set_std_pilot|float|%.0f|baro_std_pilot"
+    },
+    {
+      "line": 153,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "laminar/B738/EFIS/baro_set_std_copilot",
+      "type": "float",
+      "format": "%.0f",
+      "label": "baro_std_copilot",
+      "start": 0,
+      "count": 1,
+      "row": "laminar/B738/EFIS/baro_set_std_copilot|float|%.0f|baro_std_copilot"
+    },
+    {
+      "line": 154,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "sim/weather/aircraft/qnh_pas",
+      "type": "float",
+      "format": "%.2f",
+      "label": "aircraft_qnh_pa",
+      "start": 0,
+      "count": 1,
+      "row": "sim/weather/aircraft/qnh_pas|float|%.2f|aircraft_qnh_pa"
+    }
+  ],
+  "conditional_provider_rows": [
+    {
+      "line": 30,
+      "section": "Sampling and output settings remain controlled by DataRefMonitor preferences.",
+      "dataref": "bp/connected",
+      "type": "int",
+      "format": "%d",
+      "label": "bp_connected",
+      "start": 0,
+      "count": 1,
+      "row": "bp/connected|int|%d|bp_connected"
+    }
+  ],
+  "draft_sha256": "bbb43bfeb673d47dd170597c51d7f065c13fb22e1c2084e2c3cbf4efb9b5dbb1",
+  "upstream_results": [
+    {
+      "root": "/Users/wahltho/dev/Zibo Mod/Original/Zibo Mod Original/B737-800X",
+      "lua_files": 17,
+      "xpl_files": 3,
+      "input_manifest_sha256": "999496a1a064f7023fb09e317f4477217949f7ffbdf7284eb1ab01205e5f953e",
+      "missing": [],
+      "substring_only": [],
+      "files": [
+        {
+          "path": "plugins/xlua/init.lua",
+          "size": 12445,
+          "sha256": "1c9b05c28b91075bd5dc35326b21e8259e1ec4d89179b32369b6788c2afa5aa9"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.LATLON/B738.LATLON.lua",
+          "size": 126739,
+          "sha256": "65f61f3ab62d9a4f509bd93ad6853cf59237277231107930ce6701da0e6d3414"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.ZZZ_AXP_5_added_logic_ULTIMATE/B738.ZZZ_AXP_5_added_logic_ULTIMATE.lua",
+          "size": 4164,
+          "sha256": "afd532f522b3ceb61302a2a84bab974fba110350fd6fe96a96d6bb4e1bffc22b"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_1_EQ_commands/B738.a_AXP_1_EQ_commands.lua",
+          "size": 2651,
+          "sha256": "9b55d97cc45b04f509e439e9bde623d98d29f912d9f8c5f907a1fdb16cc03bf3"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_2_flightcontrol_commands/B738.a_AXP_2_flightcontrol_commands.lua",
+          "size": 1650,
+          "sha256": "625bf49d87af3288c8662f12f252b17d4b1156440a37ad2a3811675176457384"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_3_FMOD_commands/B738.a_AXP_3_FMOD_commands.lua",
+          "size": 28149,
+          "sha256": "56280ca0b74ebe2d030d34b745c1a05ef419e7cb689e61237e08b1ada18bc51e"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_4_FMOD_logic/B738.a_AXP_4_FMOD_logic.lua",
+          "size": 75587,
+          "sha256": "5616adfec10f614f76ed62e01f04468366281b4cb6f55ac15fdb987f9d286cb3"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_fms/B738.a_fms.lua",
+          "size": 5255211,
+          "sha256": "e2e427adffb030a3b7c8dc02a1adb971417be61bd22aa67a18e08f14d9d9390a"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.anav/B738.anav.lua",
+          "size": 65481,
+          "sha256": "e8a33326301a9c2f57a56e13a79484c1a2cd6022c40587f98338040cd3ecdb7c"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.calc/B738.calc.lua",
+          "size": 364903,
+          "sha256": "ba943d26e7fc578028b256fcca75d314cc3e5570023284e2b18aea3633bc5d49"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.glaresheild/B738.glaresheild.lua",
+          "size": 236724,
+          "sha256": "1ad9a68285995001c050084d9921e14c8688289b8250ad285733d35105c24eae"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.tablet/B738.tablet.lua",
+          "size": 794151,
+          "sha256": "89598db3a999bade26faf960ad5c76f2d15bb08e7b1f8106a597e2998a2e8c72"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.zz.sim_cockpit/B738.zz.sim_cockpit.lua",
+          "size": 43919,
+          "sha256": "da81508ecffb0309e159ece292fe04498e961ab1f3cc27064c19a2f786d837f6"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HGS_Airport_Data.lua",
+          "size": 22509,
+          "sha256": "e02f8a5bd07a5f0d88d4bf645f8e226cd7dc2e8299a9317a14efe381bb5bdb16"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_FIX.lua",
+          "size": 56280,
+          "sha256": "907137efc1928d467b3d4d1b603c15300c715c77c838f9ee59ea13dc4e4c23fd"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_HGS.lua",
+          "size": 53958,
+          "sha256": "c6db86c0c37dce662aeb779d9b83750d5f487935d12a3347025c64df8af08458"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_Math.lua",
+          "size": 12152,
+          "sha256": "4eb4202e53d53fc2942d867b80a494df086cbf76d9da84f6adbcb9a15a085eda"
+        },
+        {
+          "path": "plugins/zibomod/lin_x64/zibomod.xpl",
+          "size": 4546416,
+          "sha256": "4512b980a53f1216d28e6b8f5a01d2585e0601198c0c1fab4d2ace9799e76c88"
+        },
+        {
+          "path": "plugins/zibomod/mac_x64/zibomod.xpl",
+          "size": 7274224,
+          "sha256": "f98679fd8c9f57c336f73da021e4d5d6f0f022f2580b6c18f178d367eba0b813"
+        },
+        {
+          "path": "plugins/zibomod/win_x64/zibomod.xpl",
+          "size": 2757120,
+          "sha256": "388962a467956fd79cb224f89a5e77f5b14c5a5f0dde4ef4e92051e7442e2b59"
+        }
+      ]
+    },
+    {
+      "root": "/Users/wahltho/dev/Zibo Mod/Original/737NG Series_V2.S1.50A",
+      "lua_files": 20,
+      "xpl_files": 3,
+      "input_manifest_sha256": "48247b02b7b71bda71afbd24648a34016a8b0292ac164ca7413eae4b01ae2efe",
+      "missing": [],
+      "substring_only": [],
+      "files": [
+        {
+          "path": "plugins/xlua/init.lua",
+          "size": 12445,
+          "sha256": "1c9b05c28b91075bd5dc35326b21e8259e1ec4d89179b32369b6788c2afa5aa9"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.LATLON/B738.LATLON.lua",
+          "size": 131024,
+          "sha256": "0d591a7fb1701067b03aa40f1be90879e74e1f832c0e07389f823826952a9cc0"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.ZZZ_AXP_5_added_logic_ULTIMATE/B738.ZZZ_AXP_5_added_logic_ULTIMATE.lua",
+          "size": 4164,
+          "sha256": "afd532f522b3ceb61302a2a84bab974fba110350fd6fe96a96d6bb4e1bffc22b"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_1_EQ_commands/B738.a_AXP_1_EQ_commands.lua",
+          "size": 2651,
+          "sha256": "9b55d97cc45b04f509e439e9bde623d98d29f912d9f8c5f907a1fdb16cc03bf3"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_2_flightcontrol_commands/B738.a_AXP_2_flightcontrol_commands.lua",
+          "size": 1650,
+          "sha256": "625bf49d87af3288c8662f12f252b17d4b1156440a37ad2a3811675176457384"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_3_FMOD_commands/B738.a_AXP_3_FMOD_commands.lua",
+          "size": 28149,
+          "sha256": "56280ca0b74ebe2d030d34b745c1a05ef419e7cb689e61237e08b1ada18bc51e"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_4_FMOD_logic/B738.a_AXP_4_FMOD_logic.lua",
+          "size": 78161,
+          "sha256": "0099bc0797bb6e2fc48e80e3cd7e5f9b0272a423afc150e3e70248c9f8a091b6"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_fms/B738.a_fms.lua",
+          "size": 5555836,
+          "sha256": "757057120c2953a9cdefbfebcd593bdb4fd9636721328fb1ce6d6550f8f49384"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_fms/B738.a_fms_levelup_tables.lua",
+          "size": 18454,
+          "sha256": "de9eb7a85064bae7fd9c70b084951dedee09289b9f0e16f264cadda472fb4752"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.anav/B738.anav.lua",
+          "size": 67602,
+          "sha256": "b5435936cfd4509e0f9caa77e0ebce3e94bbe31b905f1aed8ab24d6c2a62b4cf"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.calc/B738.calc.lua",
+          "size": 373835,
+          "sha256": "c190631c8d907050554999ef192d61e867b9444c02d92e551e4440ecdd046060"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.glaresheild/B738.glaresheild.lua",
+          "size": 237971,
+          "sha256": "4e6677dcecdca461f1f730bd634b0d6d90d4527d4c52a4bed67e00a72bcbf87f"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.sine/B738.sine.lua",
+          "size": 17767,
+          "sha256": "5a1372d3efbef030e9de4df927aec60f8a8bee42354d8529185c4657a78913cc"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.sound/B738.sound.lua",
+          "size": 7526,
+          "sha256": "68377307ca09a5cb824c17c889030eaa66d1f511922097664732f5db10da13cf"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.tablet/B738.tablet.lua",
+          "size": 868645,
+          "sha256": "0cad13f73440f5045d8916c94600a5333d22bef6d71495ffab6872eb0feae730"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.zz.sim_cockpit/B738.zz.sim_cockpit.lua",
+          "size": 43919,
+          "sha256": "da81508ecffb0309e159ece292fe04498e961ab1f3cc27064c19a2f786d837f6"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HGS_Airport_Data.lua",
+          "size": 22509,
+          "sha256": "e02f8a5bd07a5f0d88d4bf645f8e226cd7dc2e8299a9317a14efe381bb5bdb16"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_FIX.lua",
+          "size": 56280,
+          "sha256": "907137efc1928d467b3d4d1b603c15300c715c77c838f9ee59ea13dc4e4c23fd"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_HGS.lua",
+          "size": 53958,
+          "sha256": "c6db86c0c37dce662aeb779d9b83750d5f487935d12a3347025c64df8af08458"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_Math.lua",
+          "size": 12152,
+          "sha256": "4eb4202e53d53fc2942d867b80a494df086cbf76d9da84f6adbcb9a15a085eda"
+        },
+        {
+          "path": "plugins/zibomod/lin_x64/zibomod.xpl",
+          "size": 4621848,
+          "sha256": "6e8c1391036e605152f11aa28fa3953f6ca46dba45cd5182a234d4d64e56e403"
+        },
+        {
+          "path": "plugins/zibomod/mac_x64/zibomod.xpl",
+          "size": 7393632,
+          "sha256": "68c1665760652eeed7995120ba2fe16c244db49f4ec343229098c22784b49949"
+        },
+        {
+          "path": "plugins/zibomod/win_x64/zibomod.xpl",
+          "size": 2802688,
+          "sha256": "c743504560dcb0e7c699933f2ddf44b0ba9d4c104c0c8f5bd0d77395246dfaef"
+        }
+      ]
+    }
+  ],
+  "native_without_registry": [],
+  "double_preferred": [
+    {
+      "label": "elevation_m",
+      "dataref": "sim/flightmodel/position/elevation",
+      "configured": "float",
+      "documented": "double"
+    },
+    {
+      "label": "lat",
+      "dataref": "sim/flightmodel/position/latitude",
+      "configured": "float",
+      "documented": "double"
+    },
+    {
+      "label": "lon",
+      "dataref": "sim/flightmodel/position/longitude",
+      "configured": "float",
+      "documented": "double"
+    }
+  ],
+  "manifest_checks": [
+    {
+      "path": "Output/preferences/DataRefMonitor.prf",
+      "matches": true
+    },
+    {
+      "path": "README.md",
+      "matches": true
+    },
+    {
+      "path": "REALBENCH_PARTICIPANT_LOGGING_GUIDE.md",
+      "matches": true
+    },
+    {
+      "path": "REAL_737_REALISM_STUDY_METHOD.md",
+      "matches": true
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/64/lin.xpl",
+      "matches": true
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/64/mac.xpl",
+      "matches": true
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/64/win.xpl",
+      "matches": true
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/profiles/zibomod-realbench.cfg",
+      "matches": true
+    }
+  ],
+  "archives": [
+    {
+      "path": "dist/737NGRealbenchLogger.zip",
+      "sha256": "450fd2a356845ace3263d16c44fc8c6b750db6808f8430711a65bc1b36e5f336",
+      "files": [
+        "Output/preferences/DataRefMonitor.prf",
+        "Resources/plugins/DataRefMonitor/64/mac.xpl",
+        "Resources/plugins/DataRefMonitor/64/win.xpl",
+        "Resources/plugins/DataRefMonitor/64/lin.xpl",
+        "Resources/plugins/DataRefMonitor/profiles/zibomod-realbench.cfg",
+        "MANIFEST.txt",
+        "README.md",
+        "REALBENCH_PARTICIPANT_LOGGING_GUIDE.md",
+        "REAL_737_REALISM_STUDY_METHOD.md"
+      ],
+      "payload_mismatches": []
+    },
+    {
+      "path": "dist/737NGRealbenchLogger-0.1.4-toolkit.zip",
+      "sha256": "b5c98c4e0d3ab93fb51402a8a963d5aa75e58e9100055b3effd8585d1d3cdea3",
+      "files": [
+        "Output/preferences/DataRefMonitor.prf",
+        "Resources/plugins/DataRefMonitor/64/lin.xpl",
+        "Resources/plugins/DataRefMonitor/64/mac.xpl",
+        "Resources/plugins/DataRefMonitor/64/win.xpl",
+        "Resources/plugins/DataRefMonitor/profiles/zibomod-realbench.cfg"
+      ],
+      "payload_mismatches": []
+    }
+  ],
+  "toolkit_checks": [
+    {
+      "path": "Output/preferences/DataRefMonitor.prf",
+      "hash_matches": true,
+      "size_matches": true
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/64/lin.xpl",
+      "hash_matches": true,
+      "size_matches": true
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/64/mac.xpl",
+      "hash_matches": true,
+      "size_matches": true
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/64/win.xpl",
+      "hash_matches": true,
+      "size_matches": true
+    },
+    {
+      "path": "Resources/plugins/DataRefMonitor/profiles/zibomod-realbench.cfg",
+      "hash_matches": true,
+      "size_matches": true
+    }
+  ],
+  "remote_head": [
+    "b42cc2b2bbfd1cd0baccce2154652b5db17befbe\tHEAD",
+    "b42cc2b2bbfd1cd0baccce2154652b5db17befbe\trefs/heads/main"
+  ],
+  "release": {
+    "assets": [
+      {
+        "apiUrl": "https://api.github.com/repos/wahltho/Zibo-LevelUp-Realbench-Logger/releases/assets/527244696",
+        "contentType": "application/json",
+        "createdAt": "2026-08-24T07:30:27Z",
+        "digest": "sha256:b9e5896166ccf1b94fe6ae827da198b5dd6e9098745e2d0383747f096d4263de",
+        "downloadCount": 102,
+        "id": "RA_kwDOTNSVEc4fbR2Y",
+        "label": "",
+        "name": "737NGRealbenchLogger-0.1.4-manifest.json",
+        "size": 1593,
+        "state": "uploaded",
+        "updatedAt": "2026-08-24T07:30:27Z",
+        "url": "https://github.com/wahltho/Zibo-LevelUp-Realbench-Logger/releases/download/v0.1.4/737NGRealbenchLogger-0.1.4-manifest.json"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/wahltho/Zibo-LevelUp-Realbench-Logger/releases/assets/527244686",
+        "contentType": "application/zip",
+        "createdAt": "2026-08-24T07:30:27Z",
+        "digest": "sha256:b5c98c4e0d3ab93fb51402a8a963d5aa75e58e9100055b3effd8585d1d3cdea3",
+        "downloadCount": 33,
+        "id": "RA_kwDOTNSVEc4fbR2O",
+        "label": "",
+        "name": "737NGRealbenchLogger-0.1.4-toolkit.zip",
+        "size": 1204594,
+        "state": "uploaded",
+        "updatedAt": "2026-08-24T07:30:27Z",
+        "url": "https://github.com/wahltho/Zibo-LevelUp-Realbench-Logger/releases/download/v0.1.4/737NGRealbenchLogger-0.1.4-toolkit.zip"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/wahltho/Zibo-LevelUp-Realbench-Logger/releases/assets/527244690",
+        "contentType": "application/zip",
+        "createdAt": "2026-08-24T07:30:27Z",
+        "digest": "sha256:1e89b6241491009dc39b0b9d2989c45250e4ce70746ef4b719cb14d12c679a6e",
+        "downloadCount": 2,
+        "id": "RA_kwDOTNSVEc4fbR2S",
+        "label": "",
+        "name": "737NGRealbenchLogger.zip",
+        "size": 1244754,
+        "state": "uploaded",
+        "updatedAt": "2026-08-24T07:30:27Z",
+        "url": "https://github.com/wahltho/Zibo-LevelUp-Realbench-Logger/releases/download/v0.1.4/737NGRealbenchLogger.zip"
+      },
+      {
+        "apiUrl": "https://api.github.com/repos/wahltho/Zibo-LevelUp-Realbench-Logger/releases/assets/527244684",
+        "contentType": "application/octet-stream",
+        "createdAt": "2026-08-24T07:30:27Z",
+        "digest": "sha256:41307f86d95f77827b9f685ed724bb82200166bceabb6a113ce96e475e607e41",
+        "downloadCount": 1,
+        "id": "RA_kwDOTNSVEc4fbR2M",
+        "label": "",
+        "name": "737NGRealbenchLogger.zip.sha256",
+        "size": 96,
+        "state": "uploaded",
+        "updatedAt": "2026-08-24T07:30:27Z",
+        "url": "https://github.com/wahltho/Zibo-LevelUp-Realbench-Logger/releases/download/v0.1.4/737NGRealbenchLogger.zip.sha256"
+      }
+    ],
+    "publishedAt": "2026-08-24T07:30:26Z",
+    "tagName": "v0.1.4",
+    "url": "https://github.com/wahltho/Zibo-LevelUp-Realbench-Logger/releases/tag/v0.1.4"
+  }
+}

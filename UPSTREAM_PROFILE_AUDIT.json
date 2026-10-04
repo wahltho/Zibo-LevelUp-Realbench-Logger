@@ -1,0 +1,447 @@
+{
+  "package_version": "0.1.5",
+  "audit_date": "2026-10-04",
+  "profile_sha256": "6eeb7b5b8b7300583271b67d45b0f70b70bbf8ecc173224519ec3226f4d95c4e",
+  "public_channels": 385,
+  "internal_master_channels": 447,
+  "internal_master_sha256": "7200a063fdd55cec3930c3a5dd0fbd9eae77ba0e9efd943493b7012d430139b8",
+  "approved_draft_sha256": "bbb43bfeb673d47dd170597c51d7f065c13fb22e1c2084e2c3cbf4efb9b5dbb1",
+  "channel_selection": {
+    "previous_public_channels": 515,
+    "retained_previous_channels": 361,
+    "omitted_previous_channels": 154,
+    "added_context_channels": 24,
+    "excluded_current_master_channels": 62,
+    "noncommon_or_private_exclusions": 61,
+    "optional_provider_exclusions": [
+      "bp/connected"
+    ]
+  },
+  "preserved_analyzer_aliases": [
+    "acf_author",
+    "acf_descrip",
+    "acf_livery_path",
+    "aircraft_temp_deg_c",
+    "alt_ft",
+    "alt_interv_pos",
+    "alt_intv_but",
+    "alt_temp_error_ft",
+    "altitude_mode",
+    "ap_on",
+    "app_flaps",
+    "app_speed",
+    "auto_brake_disarm_ann",
+    "autothrottle_arm_pos",
+    "autothrottle_status",
+    "autothrottle_status1",
+    "baro_current_pa",
+    "button_alt_intv",
+    "button_spd_intv",
+    "cmd_a_status",
+    "cmd_b_status",
+    "cws_status",
+    "descent_mode",
+    "dest_icao",
+    "dest_runway",
+    "dest_runway_end_lat",
+    "dest_runway_end_lon",
+    "dest_runway_icao",
+    "dest_runway_start_lat",
+    "dest_runway_start_lon",
+    "drift_angle_deg",
+    "elevation_m",
+    "fas_id",
+    "first_app_idx",
+    "flap_lever",
+    "flaps_custom",
+    "flight_phase",
+    "fmc_descent_now",
+    "fmc_descent_speed",
+    "fmc_exec_lights",
+    "fmc_exec_lights_fo",
+    "fmc_gw",
+    "fmc_speed_l_act",
+    "fms_descent_now",
+    "fms_legs",
+    "fms_n1_mode",
+    "fms_n1_mode_full_thrust",
+    "fms_n1_mode_thrust",
+    "fms_vnav_alt_err",
+    "fms_vnav_alt_err2",
+    "fms_vnav_err_pfd",
+    "fms_vnav_pth_alt",
+    "fuel_total_kg",
+    "gear_deploy_ratio",
+    "gear_on_ground",
+    "ground_track_true",
+    "gs_mps",
+    "hdg_sel_pos",
+    "heading_true",
+    "hold_phase",
+    "hold_term",
+    "hpath_true",
+    "ias_kts",
+    "ils_runway",
+    "lat",
+    "legs_alt_rest1_2",
+    "legs_alt_rest2_2",
+    "legs_alt_rest_type_2",
+    "legs_num2",
+    "legs_spd_2",
+    "lnav_status",
+    "lon",
+    "mach_pilot",
+    "mcp_alt_dial",
+    "mcp_speed_dial_kts",
+    "mcp_speed_dial_kts2",
+    "mcp_speed_dial_kts_mach",
+    "n1_status",
+    "nav1_hdef_dots_copilot",
+    "nav1_hdef_dots_pilot",
+    "nav1_vdef_dots_copilot",
+    "nav1_vdef_dots_pilot",
+    "nav2_hdef_dots_copilot",
+    "nav2_hdef_dots_pilot",
+    "nav2_vdef_dots_copilot",
+    "nav2_vdef_dots_pilot",
+    "nav_hdef_dots_copilot",
+    "nav_hdef_dots_pilot",
+    "nav_mode",
+    "nav_vdef_dots_copilot",
+    "nav_vdef_dots_pilot",
+    "oat_deg_c",
+    "onground_all",
+    "pfd_alt_mode",
+    "pfd_hdg_mode",
+    "pfd_spd_mode",
+    "pitch_theta",
+    "qnh_pa",
+    "ra_ft",
+    "replay_mode",
+    "reverse_deploy_ratio",
+    "rho",
+    "rte12_act",
+    "rte12_sel",
+    "sea_level_pa",
+    "sim_airspeed_dial_kts",
+    "sim_airspeed_is_mach",
+    "sim_ap_altitude_dial_ft",
+    "sim_ap_on",
+    "sim_ap_speed_dial",
+    "sim_auto_brake_level",
+    "sim_autothrottle_enabled",
+    "sim_autothrottle_on",
+    "sim_final_approach_name",
+    "sim_flap_handle",
+    "sim_flap_handle_deploy",
+    "sim_flap_ratio",
+    "sim_flap_request",
+    "sim_flap_system_deploy",
+    "sim_flare_status",
+    "sim_fuel_flow_kg_sec",
+    "sim_n1_percent",
+    "sim_paused",
+    "sim_rollout_status",
+    "sim_servos_on",
+    "sim_speedbrake_ratio",
+    "spd_interv_pos",
+    "spd_interv_status",
+    "spd_intv_but",
+    "speed_sound_ms",
+    "speedbrake_lever",
+    "stab_trim_units",
+    "tat_deg_c",
+    "time_ground_speed",
+    "time_ground_speed_flt",
+    "time_sim_speed",
+    "time_sim_speed_actual",
+    "to_flaps",
+    "vnav_altitude_mode",
+    "vnav_common",
+    "vnav_desc_spd_disable",
+    "vnav_pos",
+    "vnav_speed",
+    "vnav_speed_trg",
+    "vnav_status1",
+    "vnav_status2",
+    "vref",
+    "vref_bugs",
+    "vvi_fpm",
+    "weight_total_kg",
+    "wind_now_dir_true",
+    "wind_now_mps",
+    "wind_spd_kts",
+    "zibo_autobrake_arm",
+    "zibo_autobrake_pos",
+    "zibo_eng1_n1_ind",
+    "zibo_eng2_n1_ind",
+    "zibo_fuel_flow_kg_sec"
+  ],
+  "added_context_aliases": [
+    "tire_rotation_angle_deg",
+    "tire_rotation_speed_rad_sec",
+    "acf_gear_leglen_m",
+    "nosewheel_replay_active",
+    "nosewheel_steer_on",
+    "override_gearbrake",
+    "override_gear_forces",
+    "override_wheel_steer",
+    "override_timestep",
+    "parkbrake",
+    "wheel_brake_ratio",
+    "wheel_brake_ratio_applied",
+    "park_brake_valve",
+    "sim_mach_no",
+    "ap_airspeed_mach",
+    "mach_copilot",
+    "ias_kts_fo",
+    "baro_inhg_pilot",
+    "baro_inhg_copilot",
+    "baro_sel_inhg_pilot",
+    "baro_sel_inhg_copilot",
+    "baro_std_pilot",
+    "baro_std_copilot",
+    "aircraft_qnh_pa"
+  ],
+  "analyzer_source_sha256": "f1b3ae5a3900528324085aab3faf5a0d13c31cbc0c469dae55b4e5975b49a25c",
+  "upstream_inputs": [
+    {
+      "root": "/Users/wahltho/dev/Zibo Mod/Original/Zibo Mod Original/B737-800X",
+      "lua_files": 17,
+      "xpl_files": 3,
+      "input_manifest_sha256": "999496a1a064f7023fb09e317f4477217949f7ffbdf7284eb1ab01205e5f953e",
+      "files": [
+        {
+          "path": "plugins/xlua/init.lua",
+          "size": 12445,
+          "sha256": "1c9b05c28b91075bd5dc35326b21e8259e1ec4d89179b32369b6788c2afa5aa9"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.LATLON/B738.LATLON.lua",
+          "size": 126739,
+          "sha256": "65f61f3ab62d9a4f509bd93ad6853cf59237277231107930ce6701da0e6d3414"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.ZZZ_AXP_5_added_logic_ULTIMATE/B738.ZZZ_AXP_5_added_logic_ULTIMATE.lua",
+          "size": 4164,
+          "sha256": "afd532f522b3ceb61302a2a84bab974fba110350fd6fe96a96d6bb4e1bffc22b"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_1_EQ_commands/B738.a_AXP_1_EQ_commands.lua",
+          "size": 2651,
+          "sha256": "9b55d97cc45b04f509e439e9bde623d98d29f912d9f8c5f907a1fdb16cc03bf3"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_2_flightcontrol_commands/B738.a_AXP_2_flightcontrol_commands.lua",
+          "size": 1650,
+          "sha256": "625bf49d87af3288c8662f12f252b17d4b1156440a37ad2a3811675176457384"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_3_FMOD_commands/B738.a_AXP_3_FMOD_commands.lua",
+          "size": 28149,
+          "sha256": "56280ca0b74ebe2d030d34b745c1a05ef419e7cb689e61237e08b1ada18bc51e"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_4_FMOD_logic/B738.a_AXP_4_FMOD_logic.lua",
+          "size": 75587,
+          "sha256": "5616adfec10f614f76ed62e01f04468366281b4cb6f55ac15fdb987f9d286cb3"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_fms/B738.a_fms.lua",
+          "size": 5255211,
+          "sha256": "e2e427adffb030a3b7c8dc02a1adb971417be61bd22aa67a18e08f14d9d9390a"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.anav/B738.anav.lua",
+          "size": 65481,
+          "sha256": "e8a33326301a9c2f57a56e13a79484c1a2cd6022c40587f98338040cd3ecdb7c"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.calc/B738.calc.lua",
+          "size": 364903,
+          "sha256": "ba943d26e7fc578028b256fcca75d314cc3e5570023284e2b18aea3633bc5d49"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.glaresheild/B738.glaresheild.lua",
+          "size": 236724,
+          "sha256": "1ad9a68285995001c050084d9921e14c8688289b8250ad285733d35105c24eae"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.tablet/B738.tablet.lua",
+          "size": 794151,
+          "sha256": "89598db3a999bade26faf960ad5c76f2d15bb08e7b1f8106a597e2998a2e8c72"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.zz.sim_cockpit/B738.zz.sim_cockpit.lua",
+          "size": 43919,
+          "sha256": "da81508ecffb0309e159ece292fe04498e961ab1f3cc27064c19a2f786d837f6"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HGS_Airport_Data.lua",
+          "size": 22509,
+          "sha256": "e02f8a5bd07a5f0d88d4bf645f8e226cd7dc2e8299a9317a14efe381bb5bdb16"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_FIX.lua",
+          "size": 56280,
+          "sha256": "907137efc1928d467b3d4d1b603c15300c715c77c838f9ee59ea13dc4e4c23fd"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_HGS.lua",
+          "size": 53958,
+          "sha256": "c6db86c0c37dce662aeb779d9b83750d5f487935d12a3347025c64df8af08458"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_Math.lua",
+          "size": 12152,
+          "sha256": "4eb4202e53d53fc2942d867b80a494df086cbf76d9da84f6adbcb9a15a085eda"
+        },
+        {
+          "path": "plugins/zibomod/lin_x64/zibomod.xpl",
+          "size": 4546416,
+          "sha256": "4512b980a53f1216d28e6b8f5a01d2585e0601198c0c1fab4d2ace9799e76c88"
+        },
+        {
+          "path": "plugins/zibomod/mac_x64/zibomod.xpl",
+          "size": 7274224,
+          "sha256": "f98679fd8c9f57c336f73da021e4d5d6f0f022f2580b6c18f178d367eba0b813"
+        },
+        {
+          "path": "plugins/zibomod/win_x64/zibomod.xpl",
+          "size": 2757120,
+          "sha256": "388962a467956fd79cb224f89a5e77f5b14c5a5f0dde4ef4e92051e7442e2b59"
+        }
+      ]
+    },
+    {
+      "root": "/Users/wahltho/dev/Zibo Mod/Original/737NG Series_V2.S1.50A",
+      "lua_files": 20,
+      "xpl_files": 3,
+      "input_manifest_sha256": "48247b02b7b71bda71afbd24648a34016a8b0292ac164ca7413eae4b01ae2efe",
+      "files": [
+        {
+          "path": "plugins/xlua/init.lua",
+          "size": 12445,
+          "sha256": "1c9b05c28b91075bd5dc35326b21e8259e1ec4d89179b32369b6788c2afa5aa9"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.LATLON/B738.LATLON.lua",
+          "size": 131024,
+          "sha256": "0d591a7fb1701067b03aa40f1be90879e74e1f832c0e07389f823826952a9cc0"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.ZZZ_AXP_5_added_logic_ULTIMATE/B738.ZZZ_AXP_5_added_logic_ULTIMATE.lua",
+          "size": 4164,
+          "sha256": "afd532f522b3ceb61302a2a84bab974fba110350fd6fe96a96d6bb4e1bffc22b"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_1_EQ_commands/B738.a_AXP_1_EQ_commands.lua",
+          "size": 2651,
+          "sha256": "9b55d97cc45b04f509e439e9bde623d98d29f912d9f8c5f907a1fdb16cc03bf3"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_2_flightcontrol_commands/B738.a_AXP_2_flightcontrol_commands.lua",
+          "size": 1650,
+          "sha256": "625bf49d87af3288c8662f12f252b17d4b1156440a37ad2a3811675176457384"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_3_FMOD_commands/B738.a_AXP_3_FMOD_commands.lua",
+          "size": 28149,
+          "sha256": "56280ca0b74ebe2d030d34b745c1a05ef419e7cb689e61237e08b1ada18bc51e"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_AXP_4_FMOD_logic/B738.a_AXP_4_FMOD_logic.lua",
+          "size": 78161,
+          "sha256": "0099bc0797bb6e2fc48e80e3cd7e5f9b0272a423afc150e3e70248c9f8a091b6"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_fms/B738.a_fms.lua",
+          "size": 5555836,
+          "sha256": "757057120c2953a9cdefbfebcd593bdb4fd9636721328fb1ce6d6550f8f49384"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.a_fms/B738.a_fms_levelup_tables.lua",
+          "size": 18454,
+          "sha256": "de9eb7a85064bae7fd9c70b084951dedee09289b9f0e16f264cadda472fb4752"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.anav/B738.anav.lua",
+          "size": 67602,
+          "sha256": "b5435936cfd4509e0f9caa77e0ebce3e94bbe31b905f1aed8ab24d6c2a62b4cf"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.calc/B738.calc.lua",
+          "size": 373835,
+          "sha256": "c190631c8d907050554999ef192d61e867b9444c02d92e551e4440ecdd046060"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.glaresheild/B738.glaresheild.lua",
+          "size": 237971,
+          "sha256": "4e6677dcecdca461f1f730bd634b0d6d90d4527d4c52a4bed67e00a72bcbf87f"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.sine/B738.sine.lua",
+          "size": 17767,
+          "sha256": "5a1372d3efbef030e9de4df927aec60f8a8bee42354d8529185c4657a78913cc"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.sound/B738.sound.lua",
+          "size": 7526,
+          "sha256": "68377307ca09a5cb824c17c889030eaa66d1f511922097664732f5db10da13cf"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.tablet/B738.tablet.lua",
+          "size": 868645,
+          "sha256": "0cad13f73440f5045d8916c94600a5333d22bef6d71495ffab6872eb0feae730"
+        },
+        {
+          "path": "plugins/xlua/scripts/B738.zz.sim_cockpit/B738.zz.sim_cockpit.lua",
+          "size": 43919,
+          "sha256": "da81508ecffb0309e159ece292fe04498e961ab1f3cc27064c19a2f786d837f6"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HGS_Airport_Data.lua",
+          "size": 22509,
+          "sha256": "e02f8a5bd07a5f0d88d4bf645f8e226cd7dc2e8299a9317a14efe381bb5bdb16"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_FIX.lua",
+          "size": 56280,
+          "sha256": "907137efc1928d467b3d4d1b603c15300c715c77c838f9ee59ea13dc4e4c23fd"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_HGS.lua",
+          "size": 53958,
+          "sha256": "c6db86c0c37dce662aeb779d9b83750d5f487935d12a3347025c64df8af08458"
+        },
+        {
+          "path": "plugins/xlua/scripts/HUD_FIX/HUD_Math.lua",
+          "size": 12152,
+          "sha256": "4eb4202e53d53fc2942d867b80a494df086cbf76d9da84f6adbcb9a15a085eda"
+        },
+        {
+          "path": "plugins/zibomod/lin_x64/zibomod.xpl",
+          "size": 4621848,
+          "sha256": "6e8c1391036e605152f11aa28fa3953f6ca46dba45cd5182a234d4d64e56e403"
+        },
+        {
+          "path": "plugins/zibomod/mac_x64/zibomod.xpl",
+          "size": 7393632,
+          "sha256": "68c1665760652eeed7995120ba2fe16c244db49f4ec343229098c22784b49949"
+        },
+        {
+          "path": "plugins/zibomod/win_x64/zibomod.xpl",
+          "size": 2802688,
+          "sha256": "c743504560dcb0e7c699933f2ddf44b0ba9d4c104c0c8f5bd0d77395246dfaef"
+        }
+      ]
+    }
+  ],
+  "native_registry_sha256": "290137fd1f25cf58a303d6d51e65bf22223a8bb92bb61e79290eb90c5543ad1a",
+  "selection_evidence_sha256": "8c5a408efd5916dfa7bb49c46b599602a278f620da9dd19ca67a9ba2a886767b",
+  "limits": [
+    "State snapshots do not capture every command.",
+    "Route constraint arrays cover indices 0..63.",
+    "No runtime size, cadence, field-availability or performance validation."
+  ]
+}

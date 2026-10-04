@@ -1,18 +1,21 @@
 737NG Realbench Logger package
-Package version: v0.1.4
-Updated: 2026-08-24
+Package version: v0.1.5
+Updated: 2026-10-04
 
 Source artifacts and package inputs:
 
 - /Users/wahltho/Documents/Projects/Dataref Monitor/deploy/DataRefMonitor/64/mac.xpl, win.xpl, lin.xpl
-- Public profile generated from /Users/wahltho/Documents/Projects/Zibo Mod/Documentation/DataRefMonitor/profiles/zibomod-realbench.cfg
+- Public profile selected from the 447-channel internal master using the approved 385-channel capture contract
+- Public package source: Zibo-LevelUp-Realbench-Logger/ZiboRealbenchLogger/
+- UPSTREAM_PROFILE_AUDIT.json records the exact source and upstream input hashes
 - Original Zibo and LevelUp Lua/zibomod.xpl inventories used for exact-string compatibility filtering
-- /Users/wahltho/Documents/Projects/Zibo Mod/Documentation/REALBENCH_LOGGING_PACKAGE_README.md
-- /Users/wahltho/Documents/Projects/Zibo Mod/Documentation/REALBENCH_PARTICIPANT_LOGGING_GUIDE.md
-- /Users/wahltho/Documents/Projects/Zibo Mod/Documentation/REAL_737_REALISM_STUDY_METHOD.md
+- ZiboRealbenchLogger/README.md
+- ZiboRealbenchLogger/REALBENCH_PARTICIPANT_LOGGING_GUIDE.md
+- ZiboRealbenchLogger/REAL_737_REALISM_STUDY_METHOD.md
 
 Note: This package contains stripped DataRefMonitor 0.9.3 release binaries for macOS, Windows and Linux. The macOS plugin is a universal x86_64/arm64 binary.
-Note: The 515-channel public profile excludes 41 port-only or non-common channels from the 556-channel internal master profile.
+Note: The 385-channel public profile retains 361 previous public channels and adds 24 native/common context channels; 154 reviewed previous channels are omitted.
+Note: All 158 existing public analyzer aliases, route arrays 0..63 and gear/contact arrays 0..9 remain. Sampling, text output and plugin binaries are unchanged.
 Note: Every packaged aircraft-owned DataRef passed an exact-string check against both supported original aircraft inventories.
 
 Not packaged:
@@ -23,13 +26,13 @@ Not packaged:
 Packaged files:
 
 e1ffd47728e60749ce6f1f781ef44dcae186697b5efe4848095726dbf064bc6b  Output/preferences/DataRefMonitor.prf
-696188ca2ad16057ff780e4f30bed23a1fec84e446e1cda966501f5e8c7aae0c  README.md
-cf353185e15e4fb4c9e5ba613870996d9f5b2523177d9bd94d777ac51dac58ce  REALBENCH_PARTICIPANT_LOGGING_GUIDE.md
+c2f71572bf3061aeae6f24a63cb631a202903b833afc8712bb02a436cfea896f  README.md
+f7a9940de51c031350c63e525f561b245490b7d791d6e41693c18fc16ca4a578  REALBENCH_PARTICIPANT_LOGGING_GUIDE.md
 b0f130c8609c4f1f9dff8dae3ecf8db4f6f07db307f67ea468236dec481ad6f7  REAL_737_REALISM_STUDY_METHOD.md
 dde8f7bfe2af51aa5efbd50a35e17e52b882a043ecaefdbab05b716dabc85ff6  Resources/plugins/DataRefMonitor/64/lin.xpl
 797733cf354f9f7d89d539e404c9f034dd3dc246520dd2efca59eee4e42a8817  Resources/plugins/DataRefMonitor/64/mac.xpl
 ff637b76c71c081b2c5b1f93c930fbaf7e3452c352b681d181b2cba26fc0a838  Resources/plugins/DataRefMonitor/64/win.xpl
-c9d2bc100e0af46ac2ff2844b006ece39a43d971b90591085873a573081f1a8a  Resources/plugins/DataRefMonitor/profiles/zibomod-realbench.cfg
+6eeb7b5b8b7300583271b67d45b0f70b70bbf8ecc173224519ec3226f4d95c4e  Resources/plugins/DataRefMonitor/profiles/zibomod-realbench.cfg
 
 Prepared preferences:
 
